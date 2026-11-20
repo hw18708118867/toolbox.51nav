@@ -1,32 +1,35 @@
 /**
- * 教程原理图播放器（渐进增强）
+ * 教程原理图播放器（渐进增强，参照示例的交互方式）
  *
- * 用法：在 Markdown 里给 <figure class="dg-figure"> 加上
- *   data-steps='[{"t":"步骤标题","d":"步骤说明"}, ...]'
- *   data-interval="1900"        // 可选，每步停留毫秒数
- * 并把 SVG 中同一批出现的元素包进 <g data-step="N">（N 从 0 开始）。
- * 带 data-flow 的分组只放连线，激活时会有「流动虚线」效果；
- * 带 dg-pop 类名的分组激活时会有一个轻微放大入场。
+ * 核心行为：
+ *   - 完整流程始终画在图上，所有节点常驻；未到的步骤只是低亮，不是隐藏。
+ *   - 滚动到图里自动播放一次；到哪一步，哪一步高亮，连线流动 + 粒子沿路径运动。
+ *   - 控制面板左右分栏：左「步骤列表」，右「当前步骤详情」。
  *
- * 未点播放时，整张图保持静态完整可见（对无 JS / 爬虫同样友好）。
+ * 两种模式：
+ *   1. data-steps='[{"t":"标题","d":"说明"}, ...]'
+ *      元素用 data-step="N"（N 从 0 开始）分组；连线组再加 data-flow="1"。
+ *   2. data-routes='["路线 A","路线 B"]'
+ *      左右两栏分别用 data-route="a"/"b"，连线用 data-route-flow="a"/"b"。
+ *
+ * 无 JS / 未播放时整图完整可见，爬虫与静态阅读不受影响。
  */
 
 interface DiagramStep {
-  /** 步骤标题 */
   t: string;
-  /** 步骤说明 */
   d: string;
+  k?: string[];
 }
 
-/** 尚未开始播放：展示完整静态图 */
-const NOT_STARTED = -1;
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const ICON = {
   play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
   pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
   replay:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3.2-6.9"/><path d="M21 3v5h-5"/></svg>',
-  full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>',
+  prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>',
 };
 
 function h<K extends keyof HTMLElementTagNameMap>(
@@ -40,10 +43,54 @@ function h<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-export function initDiagramPlayers(root: ParentNode = document): void {
-  const figures = root.querySelectorAll<HTMLElement>('figure.dg-figure[data-steps]');
-  figures.forEach((fig) => setupFigure(fig));
+function reduced(): boolean {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 }
+
+function iconButton(cls: string, icon: string, label: string): HTMLButtonElement {
+  const btn = h('button', cls);
+  btn.type = 'button';
+  const ico = h('span', 'dg-ico');
+  ico.innerHTML = icon;
+  btn.append(ico, h('span', 'dg-label', label));
+  btn.setAttribute('aria-label', label);
+  return btn;
+}
+
+function spawnParticle(svg: SVGSVGElement, layer: SVGGElement, path: SVGPathElement): void {
+  if (!path.id) path.id = `dg-path-${Math.random().toString(36).slice(2, 9)}`;
+  const dot = document.createElementNS(SVG_NS, 'circle');
+  dot.setAttribute('class', 'dg-particle-dot');
+  dot.setAttribute('r', '3.4');
+  const motion = document.createElementNS(SVG_NS, 'animateMotion');
+  motion.setAttribute('dur', '1.5s');
+  motion.setAttribute('repeatCount', 'indefinite');
+  const mpath = document.createElementNS(SVG_NS, 'mpath');
+  mpath.setAttribute('href', `#${path.id}`);
+  motion.append(mpath);
+  dot.append(motion);
+  layer.append(dot);
+}
+
+function particleLayer(svg: SVGSVGElement): SVGGElement {
+  const existing = svg.querySelector<SVGGElement>('g.dg-particles');
+  if (existing) return existing;
+  const layer = document.createElementNS(SVG_NS, 'g');
+  layer.setAttribute('class', 'dg-particles');
+  svg.append(layer);
+  return layer;
+}
+
+function clearParticles(fig: HTMLElement): void {
+  fig.querySelectorAll('g.dg-particles').forEach((n) => n.remove());
+}
+
+export function initDiagramPlayers(root: ParentNode = document): void {
+  root.querySelectorAll<HTMLElement>('figure.dg-figure[data-steps]').forEach(setupFigure);
+  root.querySelectorAll<HTMLElement>('figure.dg-figure[data-routes]').forEach(setupCompare);
+}
+
+// ───────────────────────── 分步流程 ─────────────────────────
 
 function setupFigure(fig: HTMLElement): void {
   if (fig.dataset.playerReady === '1') return;
@@ -61,33 +108,22 @@ function setupFigure(fig: HTMLElement): void {
   const total = steps.length;
   const targets = Array.from(fig.querySelectorAll<SVGElement>('[data-step]'));
   const baseInterval = Number(fig.dataset.interval) || 1800;
+  const svg = fig.querySelector('svg');
 
-  let step = NOT_STARTED;
+  let step = 0;
   let playing = false;
-  let speed = 1;
+  let autoStarted = false;
+  let speed = 0.5;
   let timer: number | undefined;
 
-  // ---------- 控制条 ----------
-  const bar = h('div', 'dg-bar');
-
-  const playBtn = h('button', 'dg-btn dg-btn-primary');
-  playBtn.type = 'button';
-  const playIco = h('span', 'dg-ico');
-  playIco.innerHTML = ICON.play;
-  const playLabel = h('span', 'dg-label', '播放');
-  playBtn.append(playIco, playLabel);
-
-  const replayBtn = h('button', 'dg-btn');
-  replayBtn.type = 'button';
-  const replayIco = h('span', 'dg-ico');
-  replayIco.innerHTML = ICON.replay;
-  replayBtn.append(replayIco, h('span', 'dg-label', '重播'));
-
-  const fullBtn = h('button', 'dg-btn');
-  fullBtn.type = 'button';
-  const fullIco = h('span', 'dg-ico');
-  fullIco.innerHTML = ICON.full;
-  fullBtn.append(fullIco, h('span', 'dg-label', '查看全图'));
+  // ---------- 播放条 ----------
+  const player = h('div', 'dg-player');
+  const prevBtn = iconButton('dg-btn dg-btn-icon', ICON.prev, '上一步');
+  const playBtn = iconButton('dg-btn dg-btn-primary', ICON.play, '播放流程');
+  const nextBtn = iconButton('dg-btn dg-btn-icon', ICON.next, '下一步');
+  const replayBtn = iconButton('dg-btn dg-btn-icon', ICON.replay, '重播');
+  const playLabel = playBtn.querySelector<HTMLElement>('.dg-label')!;
+  const playIco = playBtn.querySelector<HTMLElement>('.dg-ico')!;
 
   const speedSel = h('select', 'dg-speed');
   speedSel.setAttribute('aria-label', '播放速度');
@@ -101,35 +137,42 @@ function setupFigure(fig: HTMLElement): void {
     opt.value = value;
     speedSel.append(opt);
   });
-  speedSel.value = '1';
+  speedSel.value = '0.5';
+  player.append(prevBtn, playBtn, nextBtn, replayBtn, speedSel);
 
-  const dots = h('div', 'dg-dots');
-  const dotEls = steps.map((s, i) => {
-    const dot = h('button', 'dg-dot', String(i + 1));
-    dot.type = 'button';
-    dot.title = s.t;
-    dot.setAttribute('aria-label', `第 ${i + 1} 步：${s.t}`);
-    dots.append(dot);
-    return dot;
+  const progress = h('div', 'dg-progress');
+  const fill = h('span', 'dg-progress-fill');
+  progress.append(fill);
+
+  // ---------- 左右分栏：步骤列表 | 步骤详情 ----------
+  const panel = h('div', 'dg-chain-panel');
+  const listCol = h('div', 'dg-step-list');
+  const detailCol = h('div', 'dg-detail');
+
+  const stepEls = steps.map((s, i) => {
+    const chip = h('button', 'dg-step-item');
+    chip.type = 'button';
+    chip.append(h('span', 'dg-step-num', String(i + 1)), h('span', 'dg-step-name', s.t));
+    listCol.append(chip);
+    return chip;
   });
 
-  bar.append(playBtn, replayBtn, fullBtn, speedSel, dots);
+  const detailTag = h('span', 'dg-detail-tag');
+  const detailTitle = h('span', 'dg-detail-title');
+  const detailHead = h('div', 'dg-detail-head');
+  detailHead.append(detailTag, detailTitle);
+  const detailDesc = h('p', 'dg-detail-desc');
+  const detailPointsHead = h('div', 'dg-points-head', '关键动作');
+  const detailPoints = h('ol', 'dg-points');
+  detailCol.append(detailHead, detailDesc, detailPointsHead, detailPoints);
 
-  // ---------- 当前步骤说明 ----------
-  const cap = h('div', 'dg-step is-off');
-  const capHead = h('div', 'dg-step-head');
-  const capIdx = h('span', 'dg-step-idx');
-  const capTitle = h('span', 'dg-step-title');
-  const capDesc = h('p', 'dg-step-desc');
-  capHead.append(capIdx, capTitle);
-  cap.append(capHead, capDesc);
+  panel.append(listCol, detailCol);
 
-  const svg = fig.querySelector('svg');
   const anchor = svg ? svg.nextSibling : fig.firstChild;
-  fig.insertBefore(cap, anchor);
-  fig.insertBefore(bar, anchor);
+  fig.insertBefore(panel, anchor);
+  fig.insertBefore(progress, anchor);
+  fig.insertBefore(player, anchor);
 
-  // ---------- 状态 ----------
   function clearTimer(): void {
     if (timer !== undefined) {
       window.clearTimeout(timer);
@@ -137,36 +180,62 @@ function setupFigure(fig: HTMLElement): void {
     }
   }
 
-  function apply(): void {
-    const animating = step !== NOT_STARTED;
-    fig.classList.toggle('is-animating', animating);
+  function updateProgress(): void {
+    fill.style.transition = 'none';
+    fill.style.width = '0%';
+    if (playing && !reduced()) {
+      void fill.offsetWidth;
+      fill.style.transition = `width ${Math.max(500, baseInterval / speed)}ms linear`;
+      fill.style.width = '100%';
+    }
+  }
 
+  function updateParticles(): void {
+    if (!svg) return;
+    clearParticles(fig);
+    if (reduced()) return;
+    const layer = particleLayer(svg);
+    targets
+      .filter(
+        (el) => el.getAttribute('data-step') === String(step) && el.hasAttribute('data-flow')
+      )
+      .forEach((el) => {
+        el.querySelectorAll('path').forEach((p) => spawnParticle(svg, layer, p as SVGPathElement));
+      });
+  }
+
+  function apply(): void {
+    // 关键：所有节点常驻，只切换「当前步」高亮，不再隐藏未到的步骤
     for (const el of targets) {
       const s = Number(el.getAttribute('data-step') || '0');
-      el.classList.toggle('is-hidden', animating && s > step);
-      el.classList.toggle('is-active', animating && s === step);
-      el.classList.toggle('is-done', animating && s < step);
+      const isCurrent = s === step;
+      el.classList.toggle('is-active', isCurrent);
+      el.classList.toggle('is-idle', !isCurrent);
+      el.classList.toggle('dg-pulse', isCurrent && el.classList.contains('dg-pop'));
     }
 
-    dotEls.forEach((dot, i) => {
-      dot.classList.toggle('is-current', animating && i === step);
-      dot.classList.toggle('is-passed', animating && i < step);
-      if (animating && i === step) dot.setAttribute('aria-current', 'true');
-      else dot.removeAttribute('aria-current');
+    stepEls.forEach((el, i) => {
+      el.classList.toggle('is-current', i === step);
+      el.classList.toggle('is-passed', i < step);
+      if (i === step) el.setAttribute('aria-current', 'true');
+      else el.removeAttribute('aria-current');
     });
 
-    cap.classList.toggle('is-off', !animating);
-    if (animating) {
-      const s = steps[step];
-      capIdx.textContent = `步骤 ${step + 1} / ${total}`;
-      capTitle.textContent = s.t;
-      capDesc.textContent = s.d;
-    }
+    const s = steps[step];
+    detailTag.textContent = `步骤 ${step + 1} / ${total}`;
+    detailTitle.textContent = s.t;
+    detailDesc.textContent = s.d;
+    detailPoints.replaceChildren();
+    detailPointsHead.hidden = !s.k?.length;
+    (s.k || []).forEach((point) => {
+      detailPoints.append(h('li', 'dg-point', point));
+    });
 
-    const finished = animating && step >= total - 1;
-    playLabel.textContent = playing ? '暂停' : finished ? '重播' : animating ? '继续' : '播放';
+    playLabel.textContent = playing ? '暂停' : '播放';
     playIco.innerHTML = playing ? ICON.pause : ICON.play;
-    playBtn.setAttribute('aria-label', playing ? '暂停播放' : '播放原理动画');
+    playBtn.setAttribute('aria-label', playing ? '暂停播放' : '播放流程动画');
+    updateProgress();
+    updateParticles();
   }
 
   function goTo(index: number): void {
@@ -178,12 +247,8 @@ function setupFigure(fig: HTMLElement): void {
     clearTimer();
     if (!playing) return;
     timer = window.setTimeout(() => {
-      if (step >= total - 1) {
-        playing = false;
-        apply();
-        return;
-      }
-      goTo(step + 1);
+      // 到末尾自动回到第一步继续循环，除非用户主动点暂停
+      goTo(step >= total - 1 ? 0 : step + 1);
       schedule();
     }, Math.max(500, baseInterval / speed));
   }
@@ -195,39 +260,135 @@ function setupFigure(fig: HTMLElement): void {
   }
 
   function play(): void {
-    if (step === NOT_STARTED || step >= total - 1) goTo(0);
+    if (step >= total - 1) goTo(0);
     playing = true;
     apply();
     schedule();
   }
 
-  function replay(): void {
+  playBtn.addEventListener('click', () => (playing ? pause() : play()));
+  prevBtn.addEventListener('click', () => {
+    pause();
+    goTo(step - 1);
+  });
+  nextBtn.addEventListener('click', () => {
+    pause();
+    goTo(step + 1);
+  });
+  replayBtn.addEventListener('click', () => {
     goTo(0);
     playing = true;
     apply();
     schedule();
-  }
-
-  function showAll(): void {
-    playing = false;
-    clearTimer();
-    step = NOT_STARTED;
-    apply();
-  }
-
-  playBtn.addEventListener('click', () => (playing ? pause() : play()));
-  replayBtn.addEventListener('click', replay);
-  fullBtn.addEventListener('click', showAll);
+  });
   speedSel.addEventListener('change', () => {
     speed = Number(speedSel.value) || 1;
     if (playing) schedule();
   });
-  dotEls.forEach((dot, i) => {
-    dot.addEventListener('click', () => {
+  stepEls.forEach((el, i) => {
+    el.addEventListener('click', () => {
       pause();
       goTo(i);
     });
   });
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target as HTMLElement)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'ArrowRight') {
+      pause();
+      goTo(step + 1);
+    }
+    if (e.key === 'ArrowLeft') {
+      pause();
+      goTo(step - 1);
+    }
+  });
 
   apply();
+
+  // 滚动进视野自动开始循环播放，直到用户点暂停
+  if (!reduced() && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !autoStarted) {
+            autoStarted = true;
+            goTo(0);
+            play();
+            io.disconnect();
+          }
+        }
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(fig);
+  }
+}
+
+// ───────────────────────── 双路线对照 ─────────────────────────
+
+function setupCompare(fig: HTMLElement): void {
+  if (fig.dataset.routeReady === '1') return;
+
+  let routes: string[] = [];
+  try {
+    const parsed: unknown = JSON.parse(fig.dataset.routes || '[]');
+    if (Array.isArray(parsed)) routes = parsed as string[];
+  } catch {
+    return;
+  }
+  if (routes.length < 2) return;
+
+  const sideA = Array.from(fig.querySelectorAll<SVGElement>('[data-route="a"]'));
+  const sideB = Array.from(fig.querySelectorAll<SVGElement>('[data-route="b"]'));
+  if (!sideA.length || !sideB.length) return;
+
+  fig.dataset.routeReady = '1';
+  const svg = fig.querySelector('svg');
+  let active: 'a' | 'b' | null = null;
+
+  const bar = h('div', 'dg-routebar');
+  const label = h('span', 'dg-route-label', '对照路线');
+  const btnA = h('button', 'dg-route-btn', routes[0] || '路线 A');
+  const btnB = h('button', 'dg-route-btn', routes[1] || '路线 B');
+  btnA.type = 'button';
+  btnB.type = 'button';
+  bar.append(label, btnA, btnB);
+
+  const anchor = svg ? svg.nextSibling : fig.firstChild;
+  fig.insertBefore(bar, anchor);
+
+  function applyRoute(): void {
+    sideA.forEach((n) => {
+      n.classList.toggle('is-dim', active === 'b');
+      n.classList.toggle('is-lit', active === 'a');
+    });
+    sideB.forEach((n) => {
+      n.classList.toggle('is-dim', active === 'a');
+      n.classList.toggle('is-lit', active === 'b');
+    });
+    btnA.classList.toggle('is-on', active === 'a');
+    btnB.classList.toggle('is-on', active === 'b');
+
+    if (svg) {
+      clearParticles(fig);
+      const layer = active && !reduced() ? particleLayer(svg) : null;
+      fig.querySelectorAll<SVGElement>('[data-route-flow]').forEach((g) => {
+        const on = active !== null && g.getAttribute('data-route-flow') === active;
+        g.classList.toggle('is-lit', on);
+        if (on && layer) {
+          g.querySelectorAll('path').forEach((p) => spawnParticle(svg!, layer, p as SVGPathElement));
+        }
+      });
+    }
+  }
+
+  function toggle(r: 'a' | 'b'): void {
+    active = active === r ? null : r;
+    applyRoute();
+  }
+
+  btnA.addEventListener('click', () => toggle('a'));
+  btnB.addEventListener('click', () => toggle('b'));
+  applyRoute();
 }

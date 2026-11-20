@@ -487,7 +487,7 @@ select {
   display: block;
   width: 100%;
   height: auto;
-  max-width: 840px;
+  max-width: 1260px;
   margin: 0 auto;
   overflow: visible;
 }
@@ -640,38 +640,247 @@ select {
   color: var(--color-text-secondary);
 }
 
-/* ---- 可播放原理图：分步动画状态 ---- */
+/* ---- 可播放原理图：完整流程始终清晰，当前步靠发光突出 ---- */
 .dg-figure [data-step] {
   transform-box: fill-box;
   transform-origin: center;
-  transition: opacity 0.4s ease, filter 0.4s ease;
+  transition: filter 0.6s cubic-bezier(.4, 0, .2, 1);
 }
-.dg-figure [data-step].is-hidden { opacity: 0; }
-.dg-figure [data-step].is-done { opacity: 0.38; }
-.dg-figure [data-step].is-active { opacity: 1; filter: drop-shadow(0 2px 6px var(--color-primary)); }
+.dg-figure [data-step].is-idle { opacity: 1; }
+.dg-figure [data-step].is-active {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px var(--color-primary)) drop-shadow(0 0 14px var(--color-primary-light));
+}
+.dg-figure [data-step] rect { transition: stroke-width 0.6s cubic-bezier(.4, 0, .2, 1), stroke-opacity 0.6s ease; }
+.dg-figure [data-step].is-active rect { stroke-width: 2; stroke-opacity: .9; }
+.dg-figure [data-step].dg-tb { transition: font-weight 0.6s ease; }
+.dg-figure [data-step].is-active .dg-tb { font-weight: 700; }
+
+/* 左右分区背景框 */
+.dg-zone rect { fill: var(--color-bg-secondary); fill-opacity: .45; stroke: var(--color-border); stroke-width: 1.2; }
+.dg-zone-t { fill: var(--color-text-muted); font-size: 11px; font-weight: 600; letter-spacing: .12em; }
+
+/* 控制区：左步骤列表 / 右步骤详情 */
+.dg-chain-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 0.9rem;
+  width: min(100%, 1260px);
+  margin: 0.9rem auto 0;
+  text-align: left;
+}
+@media (max-width: 860px) {
+  .dg-chain-panel { grid-template-columns: minmax(0, 1fr); }
+}
+.dg-step-list { display: flex; flex-direction: column; gap: 0.4rem; height: 100%; }
+.dg-step-item {
+  flex: 1 1 0;
+  min-height: 2.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: color .45s ease, border-color .45s ease, background .45s ease;
+}
+.dg-step-item:hover { color: var(--color-text); border-color: var(--color-border-hover); }
+.dg-step-num {
+  flex: none;
+  width: 1.6rem; height: 1.6rem;
+  display: grid; place-items: center;
+  border-radius: 0.4rem;
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-muted);
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  transition: background .45s ease, color .45s ease;
+}
+.dg-step-item.is-current { border-color: var(--color-primary); color: var(--color-text); background: var(--color-primary-light); }
+.dg-step-item.is-current .dg-step-num { background: var(--color-primary); color: #fff; }
+.dg-step-item.is-passed { color: var(--color-text-secondary); }
+.dg-detail {
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.35rem;
+  background: var(--color-bg-secondary);
+}
+.dg-detail-head { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; padding-bottom: 0.7rem; border-bottom: 1px solid var(--color-border); }
+.dg-detail-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem; font-weight: 700;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: 999px; padding: 0.12rem 0.5rem;
+}
+.dg-detail-title { font-size: 1.05rem; font-weight: 700; color: var(--color-text); }
+.dg-detail-desc { margin: 0.9rem 0 0; font-size: 0.88rem; line-height: 2; color: var(--color-text-secondary); }
+.dg-points-head {
+  margin-top: 1.1rem;
+  font-size: 0.74rem; font-weight: 700; letter-spacing: .12em;
+  color: var(--color-primary);
+}
+.dg-points-head::before { content: "▸ "; }
+.dg-points { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.dg-point {
+  position: relative;
+  padding: 0.5rem 0.7rem 0.5rem 2rem;
+  border-radius: 0.5rem;
+  background: var(--color-bg-tertiary);
+  font-size: 0.82rem; line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+.dg-point::before {
+  content: counter(point, decimal-leading-zero);
+  counter-increment: point;
+  position: absolute; left: 0.7rem; top: 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem; font-weight: 700;
+  color: var(--color-primary);
+}
+.dg-points { counter-reset: point; }
+.dg-player { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 0.4rem; }
 
 /* 只装连线的分组：激活时走「流动虚线」 */
 .dg-figure [data-step][data-flow].is-active {
   stroke-dasharray: 8 6;
   animation: dg-flow 0.7s linear infinite;
 }
-/* 方块类分组：激活时轻微放大入场 */
+/* 方块类分组：激活时柔和淡入，配合 filter 过渡一起发光 */
 .dg-figure [data-step].dg-pop.is-active {
-  animation: dg-pop 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
+  animation: dg-pop 0.6s cubic-bezier(.4, 0, .2, 1);
 }
 
 @keyframes dg-pop {
-  from { opacity: 0; transform: scale(0.94); }
-  to   { opacity: 1; transform: scale(1); }
+  from { transform: scale(0.99); }
+  to   { transform: scale(1); }
 }
 @keyframes dg-flow {
   to { stroke-dashoffset: -28; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dg-figure [data-step] { transition: none; }
+  .dg-figure [data-step],
+  .dg-figure [data-step] rect { transition: none; }
   .dg-figure [data-step].dg-pop.is-active,
-  .dg-figure [data-step][data-flow].is-active { animation: none; }
+  .dg-figure [data-step][data-flow].is-active,
+  .dg-particles circle { animation: none; }
+}
+
+/* ---- 步骤 chip（主题自适应） ---- */
+.dg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0 0 0.6rem;
+}
+.dg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s, box-shadow .2s;
+}
+.dg-chip-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.68rem; font-weight: 700; opacity: .72; }
+.dg-chip:hover { color: var(--color-text); border-color: var(--color-border-hover); }
+.dg-chip.is-passed { color: var(--color-text-secondary); }
+.dg-chip.is-current {
+  color: #fff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 14px var(--color-primary-light);
+}
+.dg-chip.is-current .dg-chip-num { opacity: 1; }
+
+/* ---- 进度条 ---- */
+.dg-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-bg-tertiary);
+  overflow: hidden;
+  width: min(100%, 840px);
+  margin: 0 auto 0.4rem;
+}
+.dg-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
+/* ---- 当前节点脉冲 + 连线粒子 ---- */
+.dg-figure [data-step].dg-pulse rect { animation: dg-pulse 1.8s ease-in-out infinite; }
+@keyframes dg-pulse {
+  0%, 100% { stroke-width: 1.5; }
+  50%      { stroke-width: 2.4; }
+}
+.dg-particles circle {
+  fill: var(--color-primary);
+  filter: drop-shadow(0 0 5px var(--color-primary));
+  animation: dg-particle-in 0.5s ease both;
+}
+@keyframes dg-particle-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---- 双路线对照 ---- */
+.dg-routebar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0 0 0.6rem;
+}
+.dg-route-label { font-size: 0.72rem; color: var(--color-text-muted); margin-right: 0.2rem; }
+.dg-route-btn {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
+}
+.dg-route-btn:hover { color: var(--color-text); border-color: var(--color-border-hover); }
+.dg-route-btn.is-on {
+  color: #fff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 14px var(--color-primary-light);
+}
+.dg-figure [data-route],
+.dg-figure [data-route-flow] { transition: opacity .3s ease, filter .3s ease; }
+.dg-figure [data-route].is-dim { opacity: .2; }
+.dg-figure [data-route].is-lit { opacity: 1; filter: drop-shadow(0 0 10px var(--color-primary-light)); }
+.dg-figure [data-route-flow].is-lit path {
+  stroke: var(--color-primary);
+  stroke-width: 2.6;
+  stroke-dasharray: 8 6;
+  animation: dg-flow .7s linear infinite;
+  filter: drop-shadow(0 0 5px var(--color-primary));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-chip, .dg-route-btn { transition: none; }
+  .dg-figure [data-step].dg-pulse rect,
+  .dg-figure [data-route-flow].is-lit path { animation: none; }
+  .dg-progress-fill { transition: none !important; }
 }
 
 /* ============================================
