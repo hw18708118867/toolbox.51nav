@@ -4,7 +4,7 @@ toolId: text-count
 category: text
 description: "揭开字数统计的复杂性：为什么一个 emoji 在 JavaScript 里长度可能是 7、中英文混排时如何正确统计、以及 Twitter 的 280 字限制在不同语言下到底怎么算的"
 keywords: [字数统计, 字符计数, emoji长度, CJK字数, Unicode字符, grapheme cluster, 字符编码陷阱]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [text-case, text-diff, unicode]

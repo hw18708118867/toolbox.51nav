@@ -4,7 +4,7 @@ toolId: sha1
 category: hashing
 description: "见证 SHA-1 的终结：Google SHAttered 攻击如何用两个不同 PDF 生成相同 SHA-1 哈希值、Git 从 SHA-1 到 SHA-256 的艰难迁移之路、以及为什么任何系统都不应再信任 SHA-1"
 keywords: [SHA-1, SHAttered, 碰撞攻击, Git哈希, SHA-256迁移, 哈希安全, 密码学]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [sha256, md5, sha512]

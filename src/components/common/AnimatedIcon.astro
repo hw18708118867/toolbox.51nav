@@ -11,9 +11,10 @@ export interface Props {
   categoryFallback?: string;
   size?: number;
   animated?: boolean;
+  bgOverride?: [string, string];
 }
 
-const { toolId, categoryFallback, size = 48, animated = true } = Astro.props;
+const { toolId, categoryFallback, size = 48, animated = true, bgOverride } = Astro.props;
 const def = getToolIcon(toolId);
 const animClass = animated ? 'icon-bounce' : '';
 
@@ -38,7 +39,7 @@ const fallbackBg: Record<string, [string, string]> = {
   datetime:    ['#c026d3', '#86198f'],
 };
 
-const [g1, g2] = def?.bg || (categoryFallback ? (fallbackBg[categoryFallback] || fallbackBg['encoding']) : fallbackBg['encoding']);
+const [g1, g2] = bgOverride || def?.bg || (categoryFallback ? (fallbackBg[categoryFallback] || fallbackBg['encoding']) : fallbackBg['encoding']);
 ---
 
 <span

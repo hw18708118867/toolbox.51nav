@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from './ThemeToggle.vue';
+import BrandMark from '../common/BrandMark.astro';
 
 const navLinks = [
   { label: '首页', href: '/' },
@@ -27,14 +28,11 @@ const navLinks = [
   <div class="max-w-[1400px] mx-auto px-5 h-[64px] flex items-center justify-between">
     <!-- Logo -->
     <a href="/" class="flex items-center gap-2.5 no-underline shrink-0 group">
-      <div
-        class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-sm transition-all duration-500 group-hover:scale-105 group-hover:shadow-lg"
-        style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);"
-      >
-        D
-      </div>
+      <span class="brand-logo group-hover:rotate-[-6deg]">
+        <BrandMark size={36} />
+      </span>
       <span class="text-base font-semibold tracking-tight" style="color: var(--color-text);">
-        开发工具箱
+        工具集市
       </span>
     </a>
 
@@ -110,6 +108,21 @@ const navLinks = [
     </nav>
   </div>
 </header>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    flex: none;
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1), filter .35s ease;
+  }
+  .group:hover .brand-logo {
+    transform: rotate(-6deg) scale(1.06);
+    filter: drop-shadow(0 4px 10px var(--color-primary-light));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand-logo, .group:hover .brand-logo { transform: none; transition: none; }
+  }
+</style>
 
 <script>
   const btn = document.getElementById('mobile-menu-btn');

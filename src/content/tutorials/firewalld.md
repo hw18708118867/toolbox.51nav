@@ -4,7 +4,7 @@ toolId: firewalld
 category: security
 description: '从一次真实翻车讲起，搞懂 firewalld 的区域（Zone）、运行时与永久配置、数据包匹配流程与端口转发原理，并附配合站内 Firewalld 命令生成器可直接复制的常用命令'
 keywords: [firewalld, 防火墙, firewall-cmd, 端口开放, 端口转发, 富规则, 区域 Zone, Linux防火墙, 服务器安全, firewalld原理]
-author: 开发工具箱
+author: 工具集市
 date: 2026-09-15
 updated: 2026-09-15
 phase: 1

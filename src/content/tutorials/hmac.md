@@ -4,7 +4,7 @@ toolId: hmac
 category: hashing
 description: "搞懂 HMAC（Hash-based Message Authentication Code）的核心原理：为什么单纯的哈希不够用、ipad 和 opad 两个魔术常数的作用、以及 HMAC 在 JWT、AWS API 签名和 Webhook 验证中的关键应用"
 keywords: [HMAC, 消息认证码, HMAC-SHA256, JWT签名, API签名, webhook安全, ipad opad]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 updated: 2026-09-10
 phase: 1

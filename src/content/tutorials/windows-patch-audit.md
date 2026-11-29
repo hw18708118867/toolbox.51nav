@@ -4,7 +4,7 @@ toolId: 'windows-patch-audit'
 category: 'security'
 description: '讲解如何用 systeminfo 的输出来反推一台 Windows 主机缺失的提权 / 远程代码执行补丁：解析 OS 名称、Build 号与已装 KB 列表，比对漏洞库，列出仍暴露在已知 CVE 下的风险点，并说明它和 PowerUp / winpeas 配置类排查的互补关系，仅用于授权安全评估'
 keywords: [Windows补丁, 漏洞审计, systeminfo, 提权漏洞, CVE, KB补丁, 补丁缺失, EoP, RCE, 权限提升, 安全自查]
-author: 开发工具箱
+author: 工具集市
 date: 2026-10-25
 updated: 2026-10-25
 phase: 1

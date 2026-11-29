@@ -4,7 +4,7 @@ toolId: binary
 category: encoding
 description: "从二进制的最基本概念出发，理解计算机如何用 0 和 1 表示文字、数字和一切数据，掌握位运算的基本思维，以及 ASCII、字节与比特的关系"
 keywords: [二进制, binary, 位运算, bit, byte, ASCII, 二进制转换, 计算机基础]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [hex, base64, unicode]

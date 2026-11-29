@@ -4,7 +4,7 @@ toolId: color-contrast
 category: converter
 description: '从一个"灰色小字看不清被投诉"的真实场景讲起，搞懂 WCAG 对比度比值怎么算、AA 和 AAA 到底要求多少、普通文本和大文本为什么门槛不同，以及配色不达标时怎么快速救回来'
 keywords: [WCAG, 对比度, 颜色对比度, 无障碍, 可访问性, AA, AAA, 对比度检查, color contrast, 网页可访问性]
-author: 开发工具箱
+author: 工具集市
 date: 2026-07-09
 phase: 2
 relatedTools: [color-convert, html-color, css-gradient]

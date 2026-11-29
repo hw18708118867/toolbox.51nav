@@ -4,7 +4,7 @@ toolId: rsa
 category: encryption
 description: "从数学直觉理解 RSA 非对称加密的核心原理：为什么两个大素数相乘容易、分解难、公钥与私钥的数学关系、RSA 签名与加密的区别、以及在 HTTPS 和 SSH 中的应用"
 keywords: [RSA加密, 非对称加密, 公钥私钥, 大数分解, 欧拉定理, HTTPS, RSA签名, 加密原理]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 updated: 2026-08-31
 phase: 1

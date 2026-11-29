@@ -4,7 +4,7 @@ toolId: css-gradient
 category: css
 description: "深入理解 CSS 线性/径向/圆锥渐变的工作原理、色标插值方式、角度计算，以及为什么渐变颜色有时发灰"
 keywords: [CSS渐变, linear-gradient, radial-gradient, conic-gradient, 色标插值, 渐变生成]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 3
 relatedTools: [color-convert, css-shadow]

@@ -16,8 +16,8 @@ const { title, description, keywords, ogImage, ogType = 'website' } = Astro.prop
 // 兜底：避免任何页面漏填 description 导致空 meta
 const safeDescription =
   description ||
-  '开发工具箱（toolbox.51nav.com）提供免费在线的编码加解密、格式转换、哈希校验、正则表达式、时间日期、Web3 等开发者工具，并附配套技术教程。';
-const siteName = '开发工具箱';
+  '工具集市（toolbox.51nav.com）提供免费在线的开发、安全、网络、图片、数据格式、时间日期与 Web3 工具，并附配套技术教程。';
+const siteName = '工具集市';
 const fullTitle = title === siteName ? title : `${title} - ${siteName}`;
 
 // GA4 — 从环境变量注入，留空则不加载
@@ -42,7 +42,7 @@ const baiduVerification = import.meta.env.PUBLIC_BAIDU_VERIFICATION || '';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={safeDescription} />
     {keywords && <meta name="keywords" content={keywords} />}
-    <meta name="author" content="开发工具箱" />
+    <meta name="author" content="工具集市" />
     <title>{fullTitle}</title>
 
     <!-- Canonical -->

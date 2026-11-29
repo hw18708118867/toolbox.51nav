@@ -4,7 +4,7 @@ toolId: 'aliyun-cloud-detection'
 category: 'security'
 description: '云安全系列第九篇：从一次密钥泄露三天才被发现讲起，讲清 ActionTrail 全量跟踪、送独立日志账号长期留存、接入 SLS 字段解析、把异常登录与公网变更写成检测规则、配告警通道并降噪，最后用演练让规则持续有效'
 keywords: [阿里云ActionTrail, SLS日志服务, 云安全检测, 检测告警规则, 独立日志账号, 异常登录检测, 安全运营]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-20
 updated: 2026-11-20
 phase: 1

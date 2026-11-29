@@ -4,7 +4,7 @@ toolId: text-case
 category: text
 description: "理解文本大小写转换的工程意义：camelCase vs snake_case 的意识形态之争、为什么土耳其语的 İ 能搞崩你的代码、以及 Unicode 大小写折叠远比 .toUpperCase() 复杂的原因"
 keywords: [大小写转换, camelCase, snake_case, 命名规范, Unicode大小写, 土耳其语I问题, kebab-case]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [text-count, text-diff, unicode]

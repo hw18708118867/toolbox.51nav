@@ -4,7 +4,7 @@ toolId: color-convert
 category: converter
 description: "深入理解 HEX、RGB、HSL、CMYK 四种颜色表示的本质区别：加色与减色、设备相关与感知均匀，以及什么时候该用哪个"
 keywords: [颜色转换, HEX, RGB, HSL, CMYK, 颜色空间, 色值转换, 加色模型]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [css-gradient, html-color]

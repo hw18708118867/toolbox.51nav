@@ -4,7 +4,7 @@ toolId: hash-all
 category: hashing
 description: "梳理哈希算法家族的完整演进图谱：从 MD5 到 SHA-3 的设计迭代、每个算法的安全状态和适用场景、以及一个简单的决策框架帮你选对哈希算法"
 keywords: [哈希算法, MD5, SHA-1, SHA-256, SHA-3, BLAKE, SM3, 哈希选型, 密码学哈希]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [md5, sha1, sha256, sha512, sha3, sm3, hmac]

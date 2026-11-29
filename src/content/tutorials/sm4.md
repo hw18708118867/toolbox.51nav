@@ -4,7 +4,7 @@ toolId: sm4
 category: encryption
 description: "深入理解国密 SM4 算法的工作原理、与 AES 的异同，以及为什么国内政务、金融、等保 2.0 场景必须使用它"
 keywords: [SM4加密, 国密算法, SM4-CBC, 国密标准, 等保2.0, 对称加密, 分组密码]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [aes, sm2, sm3]

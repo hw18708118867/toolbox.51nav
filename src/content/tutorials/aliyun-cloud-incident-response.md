@@ -4,7 +4,7 @@ toolId: 'aliyun-cloud-incident-response'
 category: 'security'
 description: '云安全系列第十篇：从一次挖矿告警的六小时处置讲起，讲清云上应急响应的六个阶段——确认与定级、保全证据、遏制扩散、根除与恢复、复盘改进、常态化治理，把前九篇的资产、身份、网络、数据、容器和检测能力串成一套可执行的体系'
 keywords: [阿里云应急响应, 云上安全事件处置, 挖矿处置, 凭据泄露, 安全体系化治理, 复盘改进, 责任共担]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-20
 updated: 2026-11-20
 phase: 1

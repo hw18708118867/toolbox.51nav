@@ -4,7 +4,7 @@ toolId: radix
 category: converter
 description: "从进制转换的本质出发：二进制、八进制、十进制、十六进制各自的应用场景、parseInt 的 radix 参数为什么应该是必填的、以及 Unix 文件权限的八进制表示背后的设计逻辑"
 keywords: [进制转换, 二进制, 十六进制, 八进制, 十进制, parseInt, radix, Unix权限]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [hex, binary, timestamp]

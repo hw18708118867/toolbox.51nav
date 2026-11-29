@@ -4,7 +4,7 @@ toolId: http-headers
 category: network
 description: "从输入 URL 到页面渲染的完整链路讲起，拆解 TCP 三次握手与四次挥手、HTTP 报文结构、HTTP/1.1 到 HTTP/3 的演进，以及 HTTPS 的 TLS 1.2 与 1.3 握手全流程"
 keywords: [HTTP协议, HTTPS原理, TLS握手, TCP三次握手, 四次挥手, HTTP2多路复用, 混合加密, 请求头, TLS1.3]
-author: 开发工具箱
+author: 工具集市
 date: 2026-08-30
 updated: 2026-08-30
 phase: 1

@@ -4,7 +4,7 @@ toolId: google-hacking
 category: security
 description: "理解 Google Hacking（GHDB）常用运算符与工作逻辑，掌握 site/inurl/intitle/filetype 等限定组合，并用常见 dork 对自有资产做暴露面自查，及时收敛泄露"
 keywords: [Google Hacking, GHDB, google dork, 信息收集, 资产暴露面, 搜索引擎语法, 网络安全, 侦察, 目录列表, 文件泄露, 敏感文件]
-author: 开发工具箱
+author: 工具集市
 date: 2026-08-13
 phase: 3
 relatedTools: [nmap, sqlmap, security-ports, subdomain]

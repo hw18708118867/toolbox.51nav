@@ -19,9 +19,9 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "开发工具箱",
+    "name": "工具集市",
     "url": "https://toolbox.51nav.com/",
-    "description": `免费在线开发与安全工具箱，${toolCount}+ 常用工具一站式搞定`,
+    "description": `工具集市提供 ${toolCount}+ 免费在线工具，覆盖开发、安全、网络与数据处理`,
     "inLanguage": "zh-CN",
     "potentialAction": {
       "@type": "SearchAction",
@@ -35,7 +35,7 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "开发工具箱",
+    "name": "工具集市",
     "url": "https://toolbox.51nav.com/",
     "logo": "https://toolbox.51nav.com/favicon.svg"
   }
@@ -43,78 +43,101 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="免费在线编码加解密工具"
-  description={`免费在线开发与安全工具箱，提供编码解码、加密解密、哈希计算、文本处理、数据格式转换等 ${toolCount}+ 常用工具，所有操作浏览器本地完成`}
-  keywords="在线工具,编码解码,加密解密,哈希计算,Base64,MD5,AES,JSON格式化,开发者工具"
+  title="免费在线工具集合"
+  description={`工具集市提供 ${toolCount}+ 免费在线工具，覆盖开发、安全、网络、图片、数据格式与文档转换，所有操作浏览器本地完成，无需上传`}
+  keywords="在线工具,工具集市,编码解码,加密解密,哈希计算,网络工具,安全工具,Base64,MD5,AES,JSON格式化"
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <!-- Hero -->
-  <section class="relative pt-20 pb-16 md:pt-28 md:pb-24">
-    <div class="max-w-[760px] mx-auto px-5 text-center">
-      <!-- 徽章 -->
-      <div class="inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full text-xs font-medium"
-        style="background: var(--color-primary-light); color: var(--color-primary);">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        数据安全 · 浏览器本地处理 · 无需上传
+  <!-- Hero：左文案 / 右可播放原理图 -->
+  <section class="relative pt-14 pb-12 md:pt-20 md:pb-16">
+    <div class="max-w-[1400px] mx-auto px-5 hero-grid">
+      <!-- 左：文案与搜索 -->
+      <div class="hero-copy text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full text-xs font-medium"
+          style="background: var(--color-primary-light); color: var(--color-primary);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          数据安全 · 浏览器本地处理 · 无需上传
+        </div>
+
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 tracking-tight leading-none" style="color: var(--color-text);">
+          工具<span class="text-gradient">集市</span>
+        </h1>
+        <p class="text-base md:text-lg mb-2 leading-relaxed" style="color: var(--color-text-secondary);">
+          <span class="font-semibold" style="color: var(--color-primary);">{toolCount}+</span> 免费在线工具，开发 · 安全 · 网络 · 数据处理一站搞定
+        </p>
+        <p class="text-sm" style="color: var(--color-text-muted);">
+          编码解码 · 加密解密 · 网络工具 · 安全工具 · 数据格式 · Web3
+        </p>
+
+        <!-- 搜索框 — 玻璃质感 -->
+        <div class="mt-8 max-w-lg lg:mx-0 mx-auto relative">
+          <div class="relative">
+            <svg class="absolute left-4 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input
+              type="text"
+              id="tool-search"
+              placeholder="搜索工具... (如: Base64、AES加密)"
+              class="w-full rounded-2xl border-0 pl-12 pr-20 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all duration-300"
+              style="
+                background: var(--glass-strong);
+                backdrop-filter: blur(40px) saturate(200%);
+                -webkit-backdrop-filter: blur(40px) saturate(200%);
+                box-shadow: var(--shadow-md);
+                color: var(--color-text);
+              "
+              autocomplete="off"
+            />
+            <kbd class="absolute right-4 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg text-[10px] font-medium"
+              style="background: var(--glass-light); color: var(--color-text-muted);">
+              ⌘K
+            </kbd>
+          </div>
+          <div id="search-results" class="hidden absolute left-0 right-0 top-full mt-2 z-50 rounded-2xl overflow-hidden" style="background: var(--glass-strong); backdrop-filter: blur(40px) saturate(200%); -webkit-backdrop-filter: blur(40px) saturate(200%); box-shadow: var(--shadow-xl); border: 1px solid var(--glass-border); max-height: 360px; overflow-y: auto;"></div>
+        </div>
+
+        <!-- 数据指标 -->
+        <div class="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-8 md:gap-10">
+          <div class="text-center">
+            <div class="text-3xl md:text-4xl font-extrabold text-gradient">{toolCount}+</div>
+            <div class="text-xs mt-1.5" style="color: var(--color-text-muted);">在线工具</div>
+          </div>
+          <div class="w-px h-10 rounded-full" style="background: var(--glass-border);"></div>
+          <div class="text-center">
+            <div class="text-3xl md:text-4xl font-extrabold" style="color: var(--color-primary);">{categoryCount}</div>
+            <div class="text-xs mt-1.5" style="color: var(--color-text-muted);">工具分类</div>
+          </div>
+          <div class="w-px h-10 rounded-full" style="background: var(--glass-border);"></div>
+          <div class="text-center">
+            <div class="text-3xl md:text-4xl font-extrabold" style="color: var(--color-accent);">100%</div>
+            <div class="text-xs mt-1.5" style="color: var(--color-text-muted);">免费使用</div>
+          </div>
+        </div>
       </div>
 
-      <!-- 主标题 -->
-      <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-5 tracking-tight leading-none" style="color: var(--color-text);">
-        开发<span class="text-gradient">工具箱</span>
-      </h1>
-      <p class="text-lg md:text-xl mb-3 leading-relaxed" style="color: var(--color-text-secondary);">
-        免费在线开发与安全工具，<span class="font-semibold" style="color: var(--color-primary);">{toolCount}+</span> 常用工具一站式搞定
-      </p>
-      <p class="text-sm" style="color: var(--color-text-muted);">
-        编码解码 · 加密解密 · 哈希散列 · 文本处理 · 数据格式 · 网络工具
-      </p>
-
-      <!-- 搜索框 — 玻璃质感 -->
-      <div class="mt-10 max-w-lg mx-auto">
-        <div class="relative">
-          <svg class="absolute left-4 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="2">
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.35-4.35" />
-          </svg>
-          <input
-            type="text"
-            id="tool-search"
-            placeholder="搜索工具... (如: Base64、AES加密、JSON格式化)"
-            class="w-full rounded-2xl border-0 pl-12 pr-20 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all duration-300"
-            style="
-              background: var(--glass-strong);
-              backdrop-filter: blur(40px) saturate(200%);
-              -webkit-backdrop-filter: blur(40px) saturate(200%);
-              box-shadow: var(--shadow-md);
-              color: var(--color-text);
-            "
-            autocomplete="off"
-          />
-          <kbd class="absolute right-4 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg text-[10px] font-medium"
-            style="background: var(--glass-light); color: var(--color-text-muted);">
-            ⌘K
-          </kbd>
+      <!-- 右：可播放原理图（英雄区紧凑版） -->
+      <div class="hero-diagram">
+        <div class="flex items-center justify-between gap-3 mb-2 px-1">
+          <span class="text-xs font-semibold tracking-wide" style="color: var(--color-accent);">云上事故是怎么发生的 · 可播放原理图</span>
+          <a href="/tutorials/cloud-security-assistant" class="text-xs font-medium no-underline" style="color: var(--color-primary);">看教程 →</a>
         </div>
-        <div id="search-results" class="hidden mt-3 rounded-2xl overflow-hidden" style="background: var(--glass-strong); backdrop-filter: blur(40px) saturate(200%); -webkit-backdrop-filter: blur(40px) saturate(200%); box-shadow: var(--shadow-xl); border: 1px solid var(--glass-border); max-height: 360px; overflow-y: auto;"></div>
-      </div>
-
-      <!-- 数据指标 -->
-      <div class="mt-14 flex flex-wrap items-center justify-center gap-10 md:gap-14">
-        <div class="text-center">
-          <div class="text-3xl md:text-4xl font-extrabold text-gradient">{toolCount}+</div>
-          <div class="text-xs mt-1.5" style="color: var(--color-text-muted);">在线工具</div>
-        </div>
-        <div class="w-px h-10 rounded-full" style="background: var(--glass-border);"></div>
-        <div class="text-center">
-          <div class="text-3xl md:text-4xl font-extrabold" style="color: var(--color-primary);">{categoryCount}</div>
-          <div class="text-xs mt-1.5" style="color: var(--color-text-muted);">工具分类</div>
-        </div>
-        <div class="w-px h-10 rounded-full" style="background: var(--glass-border);"></div>
-        <div class="text-center">
-          <div class="text-3xl md:text-4xl font-extrabold" style="color: var(--color-accent);">100%</div>
-          <div class="text-xs mt-1.5" style="color: var(--color-text-muted);">免费使用</div>
-        </div>
+        <figure class="dg-figure" data-compact data-interval="2000" data-steps='[{"t":"公网入口暴露","d":"管理端口开给全网"},{"t":"凭据被拿到","d":"弱口令 / 长期 AK 泄露"},{"t":"工作负载落地","d":"ECS / 容器里跑起异常进程"},{"t":"日志与复盘","d":"ActionTrail 留着痕迹"}]'>
+<svg viewBox="0 0 620 320" role="img" aria-label="云上事故从公网暴露、凭据失陷、工作负载落地到日志复盘的四个环节" text-anchor="middle" dominant-baseline="central">
+<defs><marker id="hero1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="currentColor" fill-opacity=".6"/></marker><marker id="hero1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" style="fill:var(--color-accent);fill-opacity:.9"/></marker></defs>
+<g class="dg-zone"><rect x="18" y="26" width="584" height="268" rx="12"/><text class="dg-zone-t" text-anchor="start" x="36" y="46">云上事故链 · 四步看懂</text></g>
+<g data-step="1" data-flow="1"><path class="dg-line" d="M276,96 H340" marker-end="url(#hero1)"/></g>
+<g data-step="2" data-flow="1"><path class="dg-line-a" d="M460,132 V196" marker-end="url(#hero1a)"/></g>
+<g data-step="3" data-flow="1"><path class="dg-line" d="M340,236 H280" marker-end="url(#hero1)"/></g>
+<g class="dg-pop" data-step="0"><rect class="dg-box-p" x="44" y="60" width="232" height="72" rx="9"/><circle class="dg-xor" cx="78" cy="96" r="13"/><text class="dg-op" x="78" y="96">1</text><text class="dg-tb" text-anchor="start" x="108" y="85">公网入口暴露</text><text class="dg-ts" text-anchor="start" x="108" y="107">EIP / SLB / 安全组</text></g>
+<g class="dg-pop" data-step="1"><rect class="dg-box" x="344" y="60" width="232" height="72" rx="9"/><circle class="dg-xor" cx="378" cy="96" r="13"/><text class="dg-op" x="378" y="96">2</text><text class="dg-tb" text-anchor="start" x="408" y="85">凭据被拿到</text><text class="dg-ts" text-anchor="start" x="408" y="107">弱口令 · 长期 AK</text></g>
+<g class="dg-pop" data-step="2"><rect class="dg-box-w" x="344" y="200" width="232" height="72" rx="9"/><circle class="dg-xor" cx="378" cy="236" r="13"/><text class="dg-op" x="378" y="236">3</text><text class="dg-tb" text-anchor="start" x="408" y="225">工作负载落地</text><text class="dg-ts" text-anchor="start" x="408" y="247">ECS / 容器异常进程</text></g>
+<g class="dg-pop" data-step="3"><rect class="dg-box-g" x="44" y="200" width="232" height="72" rx="9"/><circle class="dg-xor" cx="78" cy="236" r="13"/><text class="dg-op" x="78" y="236">✓</text><text class="dg-tb" text-anchor="start" x="108" y="225">日志与复盘</text><text class="dg-ts" text-anchor="start" x="108" y="247">ActionTrail 留痕</text></g>
+</svg>
+<figcaption>四步看懂云上事故链。点播放，看它一步步亮起。</figcaption>
+</figure>
       </div>
     </div>
   </section>
@@ -143,6 +166,45 @@ const jsonLd = [
     </div>
   </section>
 
+  <!-- 精选教程：可播放原理图预览 -->
+  <section class="max-w-[1400px] mx-auto px-5 pb-12">
+    <div class="mb-6 flex items-end justify-between gap-4 flex-wrap">
+      <div>
+        <h2 class="text-xl md:text-2xl font-bold mb-1" style="color: var(--color-text);">不止是工具：看懂背后的原理</h2>
+        <p class="text-sm" style="color: var(--color-text-muted);">每篇教程都配了可播放的原理图——点一下播放，看它一步亮一步</p>
+      </div>
+      <a href="/tutorials/" class="text-sm font-semibold no-underline" style="color: var(--color-primary);">全部教程 →</a>
+    </div>
+    <div class="glass-card p-4 md:p-6 featured-tutorial" data-reveal>
+      <div class="flex items-start justify-between gap-4 flex-wrap mb-4">
+        <div>
+          <div class="text-xs font-semibold mb-2" style="color: var(--color-accent);">云安全系列 · 第 1 篇</div>
+          <h3 class="text-lg font-bold mb-1" style="color: var(--color-text);">云安全到底是什么，这十篇怎么走</h3>
+          <p class="text-sm" style="color: var(--color-text-secondary);">从一台 ECS 半夜被植入挖矿程序讲起，把云上事故的六条路径拆开来看。</p>
+        </div>
+        <a href="/tutorials/cloud-security-assistant" class="text-sm font-semibold no-underline px-4 py-2 rounded-xl" style="color: var(--color-primary); background: var(--color-primary-light);">阅读完整教程 →</a>
+      </div>
+      <figure class="dg-figure" data-interval="2100" data-steps='[{"t":"公网入口暴露","d":"EIP、SLB 或安全组把管理端口开给全网，是绝大多数云上事故的起点。","k":["查 EIP 与公网 SLB 的监听端口","安全组来源 0.0.0.0/0 的管理端口先收敛","运维入口迁到堡垒机或 VPN"]},{"t":"凭据被拿到","d":"弱口令、长期 AK、写在配置里的密钥——攻击者拿到的是身份，不是漏洞。","k":["RAM 用户强制开启 MFA","90 天未用的 AK 直接禁用","密钥扫描进代码仓库检查"]},{"t":"权限被滥用","d":"一个 AdministratorAccess 密钥就能操作整个账号，权限过大让每一步都畅通无阻。","k":["列出所有通配符权限身份","按实际调用记录收窄策略","高权限操作加来源 IP 或 MFA 条件"]},{"t":"工作负载落地","d":"异常进程吃掉 CPU、账单开始上涨，此时已经不是配置问题而是安全事件。","k":["看 CPU 与网络出方向的异常峰值","核对账单里的陌生区域资源","查陌生进程、异常 cron、新增 SSH 公钥"]},{"t":"横向与外传","d":"用同一份凭据跨产品访问 OSS、RDS、其它 ECS，把影响面越扩越大。","k":["用 ActionTrail 查调用过的所有资源","看 OSS 下载日志与 RDS 访问来源","对跨账号跨区域调用设告警"]},{"t":"日志与复盘","d":"ActionTrail 里其实留着痕迹，关键是事发前有没有开全、有没有送到独立账号。","k":["审计覆盖全部区域与读事件","日志投递到独立账号并开对象锁定","定期做一次恢复演练"]}]'>
+<svg viewBox="0 0 1260 620" role="img" aria-label="云上事故从公网暴露、凭据失陷、权限滥用、工作负载落地、横向外传到日志复盘的六个环节" text-anchor="middle" dominant-baseline="central">
+<defs><marker id="h1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="currentColor" fill-opacity=".55"/></marker><marker id="h1p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" style="fill:var(--color-primary);fill-opacity:.85"/></marker><marker id="h1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" style="fill:var(--color-accent);fill-opacity:.85"/></marker></defs>
+<g class="dg-zone"><rect x="30" y="50" width="560" height="520" rx="14"/><text class="dg-zone-t" text-anchor="start" x="52" y="78">流程上半段 · 看清与保全</text><rect x="640" y="50" width="560" height="520" rx="14"/><text class="dg-zone-t" text-anchor="start" x="662" y="78">流程下半段 · 处置与收口</text></g>
+<g data-step="1" data-flow="1"><path class="dg-line" d="M250,205 V255" marker-end="url(#h1)"/></g>
+<g data-step="2" data-flow="1"><path class="dg-line" d="M250,365 V415" marker-end="url(#h1)"/></g>
+<g data-step="3" data-flow="1"><path class="dg-line-a" d="M550,470 C630,470 630,150 660,150" marker-end="url(#h1a)"/></g>
+<g data-step="4" data-flow="1"><path class="dg-line" d="M860,205 V255" marker-end="url(#h1)"/></g>
+<g data-step="5" data-flow="1"><path class="dg-line-p" d="M860,365 V415" marker-end="url(#h1p)"/></g>
+<g class="dg-pop" data-step="0"><rect class="dg-box-p" x="60" y="105" width="500" height="72" rx="11"/><circle class="dg-xor" cx="96" cy="141" r="16"/><text class="dg-op" x="96" y="141">1</text><text class="dg-tb" text-anchor="start" x="132" y="130">公网入口暴露</text><text class="dg-ts" text-anchor="start" x="132" y="154">EIP / SLB / 安全组把管理端口开给全网</text></g>
+<g class="dg-pop" data-step="1"><rect class="dg-box" x="60" y="265" width="500" height="72" rx="11"/><circle class="dg-xor" cx="96" cy="301" r="16"/><text class="dg-op" x="96" y="301">2</text><text class="dg-tb" text-anchor="start" x="132" y="290">凭据被拿到</text><text class="dg-ts" text-anchor="start" x="132" y="314">弱口令 · 长期 AK · 写在配置里的密钥</text></g>
+<g class="dg-pop" data-step="2"><rect class="dg-box" x="60" y="425" width="500" height="72" rx="11"/><circle class="dg-xor" cx="96" cy="461" r="16"/><text class="dg-op" x="96" y="461">3</text><text class="dg-tb" text-anchor="start" x="132" y="450">权限被滥用</text><text class="dg-ts" text-anchor="start" x="132" y="474">RAM 用户被给了 AdministratorAccess</text></g>
+<g class="dg-pop" data-step="3"><rect class="dg-box-w" x="670" y="105" width="500" height="72" rx="11"/><circle class="dg-xor" cx="706" cy="141" r="16"/><text class="dg-op" x="706" y="141">4</text><text class="dg-tb" text-anchor="start" x="742" y="130">工作负载落地</text><text class="dg-ts" text-anchor="start" x="742" y="154">ECS / 容器里跑起异常进程，CPU 与账单异常</text></g>
+<g class="dg-pop" data-step="4"><rect class="dg-box-w" x="670" y="265" width="500" height="72" rx="11"/><circle class="dg-xor" cx="706" cy="301" r="16"/><text class="dg-op" x="706" y="301">5</text><text class="dg-tb" text-anchor="start" x="742" y="290">横向与外传</text><text class="dg-ts" text-anchor="start" x="742" y="314">用同一份凭据碰 OSS、RDS 与其它 ECS</text></g>
+<g class="dg-pop" data-step="5"><rect class="dg-box-g" x="670" y="425" width="500" height="72" rx="11"/><circle class="dg-xor" cx="706" cy="461" r="16"/><text class="dg-op" x="706" y="461">✓</text><text class="dg-tb" text-anchor="start" x="742" y="450">日志与复盘</text><text class="dg-ts" text-anchor="start" x="742" y="474">ActionTrail 留着痕迹，前提是开全且送到独立账号</text></g>
+</svg>
+<figcaption>图：云上事故的六个环节。点上面的「播放」看流程如何一步步亮起来。</figcaption>
+</figure>
+    </div>
+  </section>
+
   <!-- 工具分类 -->
   <section class="max-w-[1400px] mx-auto px-5 pb-20">
     <div class="mb-6">
@@ -153,15 +215,16 @@ const jsonLd = [
       {categoryPreview.map((cat, i) => (
         <a
           href={`/tools/${cat.id}/`}
-          class="glass-card group block p-6 no-underline"
-          style={`--i:${Math.min(i, 15)}`}
+          class="cat-card glass-card group block p-6 no-underline"
+          style={`--cat-color:${cat.color || '#0071e3'}; --cat-color-end:${cat.colorEnd || '#5e5ce6'}; --i:${Math.min(i, 15)}`}
         >
           <div class="flex items-center gap-3 mb-4">
-            <AnimatedIcon toolId={cat.id} categoryFallback={cat.id} size={40} />
+            <span class="cat-icon-halo">
+              <AnimatedIcon toolId={cat.id} categoryFallback={cat.id} size={40} bgOverride={cat.color && cat.colorEnd ? [cat.color, cat.colorEnd] : undefined} />
+            </span>
             <div class="flex-1 flex items-center justify-between">
               <h3 class="text-base font-bold transition-colors duration-300" style="color: var(--color-text);">{cat.name}</h3>
-              <span class="text-xs px-2.5 py-1 rounded-full font-medium"
-                style="background: var(--glass-light); color: var(--color-text-muted);">
+              <span class="cat-chip text-xs px-2.5 py-1 rounded-full font-medium">
                 {cat.tools.length}+ 工具
               </span>
             </div>
@@ -169,8 +232,7 @@ const jsonLd = [
           <p class="text-sm mb-4 leading-relaxed" style="color: var(--color-text-secondary);">{cat.description}</p>
           <div class="flex flex-wrap gap-2">
             {cat.tools.map((tool) => (
-              <span class="text-xs px-2.5 py-1 rounded-lg font-medium"
-                style="background: var(--glass-light); color: var(--color-text-muted);">
+              <span class="cat-chip text-xs px-2.5 py-1 rounded-lg font-medium">
                 {tool.name}
               </span>
             ))}
@@ -213,6 +275,13 @@ const jsonLd = [
   </section>
 </BaseLayout>
 
+<!-- 精选教程里的可播放原理图 -->
+<script>
+  import { initDiagramPlayers } from '../lib/diagram-player';
+  initDiagramPlayers();
+  document.addEventListener('astro:after-swap', () => initDiagramPlayers());
+</script>
+
 <!-- 客户端搜索 -->
 <script define:vars={{ toolIndex: tools.map(t => ({ n: t.name, d: t.id, c: t.category, k: t.keywords.join(' ') })) }}>
   const searchInput = document.getElementById('tool-search');
@@ -234,8 +303,8 @@ const jsonLd = [
       if (matches.length === 0) {
         searchResults.innerHTML = '<div class="px-4 py-3 text-sm" style="color: var(--color-text-muted);">未找到匹配的工具</div>';
       } else {
-        searchResults.innerHTML = matches.map(t =>
-          `<a href="/tools/${t.c}/${t.d}" class="flex items-center justify-between px-4 py-3 no-underline transition-colors duration-200" style="color: var(--color-text);" onmouseover="this.style.backgroundColor='var(--glass-light)'" onmouseout="this.style.backgroundColor='transparent'">
+        searchResults.innerHTML = matches.map((t, i) =>
+          `<a href="/tools/${t.c}/${t.d}" class="home-search-item flex items-center justify-between px-4 py-3 no-underline" style="color: var(--color-text); --i:${i};">
             <div class="flex flex-col gap-0.5">
               <span class="text-sm font-semibold">${t.n}</span>
               <span class="text-[11px]" style="color: var(--color-text-muted);">${t.c}</span>

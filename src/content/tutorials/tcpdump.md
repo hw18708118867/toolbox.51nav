@@ -4,7 +4,7 @@ toolId: tcpdump
 category: security
 description: '从一次线上连接超时的排查讲起，搞懂 tcpdump 的安装与基本命令、输出每一列的含义、BPF 表达式怎么写，手把手演示拿到一段原始抓包输出如何逐字段分析，并系统总结企业中 tcpdump 在故障排查、性能分析、安全自查与容器网络里的真实用法'
 keywords: [tcpdump, 抓包, 命令行抓包, BPF, 网络抓包, 包过滤, 网络排查, 丢包分析, 流量分析, Linux抓包, 服务器排障]
-author: 开发工具箱
+author: 工具集市
 date: 2026-09-16
 updated: 2026-09-16
 phase: 1

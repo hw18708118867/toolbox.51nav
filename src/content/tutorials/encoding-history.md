@@ -4,7 +4,7 @@ toolId: encoding-history
 category: encoding
 description: '从莫尔斯电码、ASCII、各国编码到 Unicode 与 UTF-8，讲清字符与二进制之间的转换，以及 ASCII/GBK/UTF-8/Base64/Hex/URL 编码的区别与互转'
 keywords: [字符编码, 编码原理, ASCII, Unicode, UTF-8, GBK, 乱码, Base64, Hex, 二进制, 字符集, 编码转换]
-author: 开发工具箱
+author: 工具集市
 date: 2026-09-20
 updated: 2026-09-20
 phase: 1

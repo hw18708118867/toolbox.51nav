@@ -4,7 +4,7 @@ toolId: 'aliyun-cloud-iam'
 category: 'security'
 description: '云安全系列第四篇：从一个硬编码在配置里的 RAM AK 讲起，系统梳理阿里云 RAM 用户、用户组、角色、权限策略与 STS 临时凭据，用授权评估视角找出通配符权限和闲置密钥，按最小权限原则收敛，并给出可复现的实验步骤与验收清单'
 keywords: [阿里云RAM, 子账号权限, AccessKey, STS临时凭据, 最小权限, MFA, 权限策略, 云身份安全, 授权评估]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-19
 updated: 2026-11-19
 phase: 1

@@ -4,7 +4,7 @@ toolId: iptables
 category: security
 description: '从一次"改了规则却连不上"的翻车讲起，搞懂 iptables 的 netfilter 五链四表、规则匹配与 NAT 原理，并附配合站内 Iptables 命令生成器可直接复制的常用命令，以及与 firewalld 的底层关系对照'
 keywords: [iptables, 防火墙, Linux防火墙, netfilter, 端口开放, 端口转发, DNAT, SNAT, 规则链, 服务器安全, firewalld关系]
-author: 开发工具箱
+author: 工具集市
 date: 2026-09-15
 updated: 2026-09-15
 phase: 1

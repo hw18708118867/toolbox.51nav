@@ -4,7 +4,7 @@ toolId: 'aliyun-cloud-compute'
 category: 'security'
 description: '云安全系列第六篇：从一台没存 AK 却仍能访问云 API 的 ECS 讲起，梳理镜像补丁、实例角色 RAM Role、元数据服务 100.100.100.200 与 SSRF 风险，用授权评估视角检查实例配置与角色权限，给出加固步骤和实验方法'
 keywords: [阿里云ECS, 实例元数据, 100.100.100.200, RAM Role, SSRF, 镜像补丁, 堡垒机, 授权评估]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-19
 updated: 2026-11-19
 phase: 1

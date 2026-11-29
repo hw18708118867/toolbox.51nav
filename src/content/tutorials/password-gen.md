@@ -4,7 +4,7 @@ toolId: password-gen
 category: security
 description: "深入理解随机密码的熵、字符集与长度的权衡，为什么密码长度比复杂度更重要，以及如何生成真正随机的密码"
 keywords: [密码生成, 随机密码, 密码熵, 强密码, CSPRNG, 密码安全]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [password-strength, uuid]

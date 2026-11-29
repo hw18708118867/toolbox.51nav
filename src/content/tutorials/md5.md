@@ -4,7 +4,7 @@ toolId: md5
 category: hashing
 description: "回顾 MD5 哈希算法的兴衰：从互联网早期的安全基石到被王小云教授的碰撞攻击击溃、MD5 现在还能用来做什么（和绝对不能做什么）、以及它给密码学留下的宝贵教训"
 keywords: [MD5, 哈希算法, 碰撞攻击, 王小云, 彩虹表, MD5加密, MD5解密, 哈希历史]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [sha1, sha256, sha3]

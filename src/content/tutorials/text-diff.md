@@ -4,7 +4,7 @@ toolId: text-diff
 category: text
 description: "深入文本差异对比（Diff）的算法内核：从 Myers Diff 的编辑图最短路径思路到 Git 实际使用的 Histogram Diff、LCS（最长公共子序列）的求法、以及为什么大文件 Diff 会这么慢"
 keywords: [Diff算法, Myers Diff, 文本对比, LCS, Git Diff, 编辑距离, 最长公共子序列, Histogram Diff]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [text-case, text-count]

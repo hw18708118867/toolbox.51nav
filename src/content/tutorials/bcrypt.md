@@ -4,7 +4,7 @@ toolId: bcrypt
 category: hashing
 description: "深入理解 Bcrypt 密码哈希的工作原理、cost factor 的作用，以及它为什么比 MD5/SHA 更适合存用户密码"
 keywords: [Bcrypt, 密码哈希, cost factor, 盐值, 慢哈希, 密码存储, MD5替代]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [md5, argon2, password-gen]

@@ -4,7 +4,7 @@ toolId: url-encode
 category: encoding
 description: "彻底理解 URL 编码（百分号编码）的原理：为什么 URL 里不能有空格和中文字符、哪些字符需要编码、encodeURI vs encodeURIComponent 的区别及常见陷阱"
 keywords: [URL编码, 百分号编码, encodeURI, encodeURIComponent, URL Encode, 转义字符, HTTP请求参数]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [base64, html-entity, hex]

@@ -4,7 +4,7 @@ toolId: html-entity
 category: encoding
 description: "深入理解 HTML 实体编码机制：从 &lt; 到 &amp; 的完整解码原理、HTML 实体在 XSS 防御中的关键作用、以及现代 Web 开发中的最佳实践"
 keywords: [HTML实体编码, XSS防御, HTML Encode, 转义字符, "&lt;", "&amp;", 跨站脚本攻击, HTML实体列表]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [url-encode, base64, unicode]

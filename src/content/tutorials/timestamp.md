@@ -4,7 +4,7 @@ toolId: timestamp
 category: converter
 description: "彻底搞懂 Unix 时间戳：为什么从 1970 年 1 月 1 日开始计数、32 位溢出导致的 2038 年问题、时间戳 vs ISO 8601 的选型建议、以及时区给时间戳计算埋下的那些坑"
 keywords: [Unix时间戳, "2038问题", Epoch, 时间转换, ISO 8601, 时区, timestamp, "1970"]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [radix, text-count]

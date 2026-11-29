@@ -4,7 +4,7 @@ toolId: charset-convert
 category: encoding
 description: "彻底搞懂字符编码转换的底层逻辑：GBK vs UTF-8 vs ISO-8859 的关系、乱码产生的根本原因、以及如何正确地做编码检测和转换来避免生产事故"
 keywords: [字符编码, 乱码, GBK, UTF-8, ISO-8859, 编码转换, charset, 中文乱码]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [unicode, hex, base64]

@@ -4,7 +4,7 @@ toolId: json-format
 category: data-format
 description: "理解 JSON 作为数据交换标准的方方面面：从 Douglas Crockford 的一页纸规范到全球 API 的通用语言、JSON.stringify 的隐藏陷阱、以及它如何取代 XML 成为 Web 数据格式的王者"
 keywords: [JSON, JSON格式化, JSON.stringify, JSON.parse, JSON Schema, API数据格式, Douglas Crockford]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [json-to-yaml, json-to-xml, yaml-to-json]

@@ -4,7 +4,7 @@ toolId: bip39
 category: web3
 description: '从一次把助记词抄错一个字母、钱包死活导不出来的真实惊吓讲起，搞懂 BIP39 助记词是怎么由熵生成、怎么用校验和防抄错、又怎么派生出那串 64 字节种子的，以及「第 25 个词」密码到底意味着什么'
 keywords: [BIP39, 助记词, mnemonic, 种子, 钱包助记词, 种子派生, 加密货币, 私钥, 助记词校验]
-author: 开发工具箱
+author: 工具集市
 date: 2026-07-09
 phase: 2
 relatedTools: [addr-validate, base58]

@@ -4,7 +4,7 @@ toolId: yaml-to-json
 category: data-format
 description: "揭开 YAML 解析中的常见陷阱：YAML 的隐式类型推断如何把字符串变成布尔值、多行字符串的 | 与 > 操作符区别、以及从 YAML 安全转换到 JSON 的最佳实践"
 keywords: [YAML转JSON, YAML类型推断, YAML陷阱, 多行字符串, 布尔值陷阱, 配置文件解析, YAML安全]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [json-to-yaml, json-format, json-to-xml]

@@ -4,7 +4,7 @@ toolId: ip-lookup
 category: network
 description: "深入理解 IP 归属地查询、ASN、反向 DNS、代理/VPN/数据中心检测的原理，以及为什么 IP 定位不可能精确到家门"
 keywords: [IP查询, IP归属地, ASN, 反向DNS, 代理检测, VPN检测, IP定位, GeoIP]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [ip-calc, ip-convert, multi-ping, dns-lookup]

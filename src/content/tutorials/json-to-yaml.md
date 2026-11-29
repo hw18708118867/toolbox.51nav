@@ -4,7 +4,7 @@ toolId: json-to-yaml
 category: data-format
 description: "掌握 JSON 与 YAML 的互转原理：YAML 如何解决 JSON 对人类不友好的问题、缩进敏感性的代价、挪威问题（Norway Problem）等经典 YAML 陷阱、以及为什么 DevOps 工具偏爱 YAML"
 keywords: [JSON转YAML, YAML, JSON, 配置文件, Kubernetes YAML, Norway Problem, YAML陷阱, 数据格式转换]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [yaml-to-json, json-format, json-to-xml]

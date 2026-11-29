@@ -4,7 +4,7 @@ toolId: jwt-decode
 category: encoding
 description: "深度剖析 JWT（JSON Web Token）的结构：Header、Payload 和 Signature 各部分的含义与解码、Base64URL 编码在 JWT 中的应用、以及 JWT 不等于加密这个常被误解的事实"
 keywords: [JWT, JSON Web Token, Base64URL, Token解码, 身份认证, JWT Header, JWT Payload, JWT Signature]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [base64, aes, hmac]

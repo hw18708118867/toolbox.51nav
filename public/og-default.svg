@@ -63,10 +63,10 @@
     <text x="90" y="21" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0071e3">数据安全 · 本地处理</text>
 
     <!-- 主标题 -->
-    <text x="0" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="72" font-weight="800" fill="#1d1d1f" letter-spacing="-2">开发<tspan fill="url(#text-gradient)">工具箱</tspan></text>
+    <text x="0" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="72" font-weight="800" fill="#1d1d1f" letter-spacing="-2">工具<tspan fill="url(#text-gradient)">集市</tspan></text>
 
     <!-- 副标题 -->
-    <text x="0" y="135" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" fill="#515154">170+ 免费在线开发工具 · 一站式搞定</text>
+    <text x="0" y="135" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" fill="#515154">170+ 免费在线工具 · 开发 / 安全 / 网络一站搞定</text>
 
     <!-- 三大特征 -->
     <g transform="translate(0, 190)">

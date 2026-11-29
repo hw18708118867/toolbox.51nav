@@ -4,7 +4,7 @@ toolId: qr-generate
 category: converter
 description: "深入理解 QR 码的结构、定位图案、纠错机制 Reed-Solomon，以及版本/容量/纠错等级如何影响能存多少数据"
 keywords: [二维码, QR码, QR生成, 纠错码, Reed-Solomon, QR版本, 定位图案]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [qr-decode, barcode-gen]

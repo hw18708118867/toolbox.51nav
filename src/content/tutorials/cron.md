@@ -4,7 +4,7 @@ toolId: cron
 category: converter
 description: '从一次线上定时任务"莫名不触发"的事故讲起，彻底搞懂 Cron 表达式的 5 段格式、* , - / 四个符号、日期与星期的"或"逻辑、Quartz 与 Linux crontab 的字段差异，以及时区和闰年给调度埋下的坑'
 keywords: [Cron表达式, crontab, 定时任务, 计划任务, Quartz, Spring Scheduler, cron解析, 字段含义, 调度]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-20
 phase: 2
 relatedTools: [timestamp, unit-convert, radix]

@@ -4,7 +4,7 @@ toolId: xml-to-json
 category: data-format
 description: "掌握 XML 到 JSON 的转换挑战：属性 vs 子元素的映射困境、命名空间的丢失问题、CDATA 的处理方式、以及为什么说 XML 到 JSON 的转换永远不是无损的"
 keywords: [XML转JSON, XML解析, SOAP迁移, XML属性, JSON转换, 数据格式, API迁移]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [json-to-xml, json-format, yaml-to-json]

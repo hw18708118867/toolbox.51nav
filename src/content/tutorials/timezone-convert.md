@@ -4,7 +4,7 @@ toolId: timezone-convert
 category: datetime
 description: '从一次跨国会议"我到了你没来"的尴尬讲起，搞懂 IANA 时区、UTC 偏移、夏令时，以及为什么时区转换不能简单加减固定小时，附全球主要城市时差速查'
 keywords: [时区转换, 时区换算, 世界时间, Timezone, UTC, 夏令时, 世界时钟, 时差, 北京时间换算]
-author: 开发工具箱
+author: 工具集市
 date: 2026-07-08
 phase: 2
 relatedTools: [date-diff, timestamp]

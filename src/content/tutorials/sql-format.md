@@ -4,7 +4,7 @@ toolId: sql-format
 category: document
 description: '从一次"两百行的 WHERE 条件全挤在一行"的代码评审讲起，彻底搞懂 SQL 美化（关键字大写、子句换行、JOIN 与条件缩进）和压缩到底在做什么，以及 MySQL、PostgreSQL、SQL Server 在格式化上需要注意的兼容差异'
 keywords: [SQL格式化, SQL美化, SQL压缩, SQL排版, 格式化SQL, SQL pretty print, SQL关键字大写, SQL缩进]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-28
 phase: 2
 relatedTools: [json-format, csv-to-sql, json-to-mysql]

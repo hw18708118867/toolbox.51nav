@@ -4,7 +4,7 @@ toolId: reverse-shell
 category: security
 description: "深入理解反弹 Shell 的工作原理、与正向 Shell 的区别、各语言实现思路，以及作为防御者如何检测和拦截它"
 keywords: [反弹Shell, Reverse Shell, 渗透测试, Shell生成, 正向Shell, 网络安全, 防御]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 3
 relatedTools: [msfvenom, tty-shell]

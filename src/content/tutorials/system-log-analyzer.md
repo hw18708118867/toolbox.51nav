@@ -4,7 +4,7 @@ toolId: 'system-log-analyzer'
 category: 'security'
 description: '以暴力破解、WebShell、横向移动等真实排查场景为线索，讲清 Windows 事件通道与 Linux /var/log 文件的对应关系、按步骤推进的日志分析流程、多源日志关联方法，以及时区、日志轮转与常见误报这些现场最容易踩的坑'
 keywords: [系统日志分析, Windows日志, Linux日志, auth.log, secure, auditd, journalctl, 应急响应, 时间线, 关联分析, 日志溯源, 暴力破解, WebShell]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-04
 updated: 2026-11-04
 phase: 1

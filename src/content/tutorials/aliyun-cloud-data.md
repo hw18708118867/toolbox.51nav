@@ -4,7 +4,7 @@ toolId: 'aliyun-cloud-data'
 category: 'security'
 description: '云安全系列第七篇：从一句「公共读方便前端取文件」讲起，梳理 OSS 桶权限、RDS 公网访问、快照共享与 KMS 密钥轮换的数据安全问题，用匿名 curl 做可复现的验证实验，并给出收敛步骤与验收清单'
 keywords: [阿里云OSS, 公共读, Bucket Policy, RDS公网, 快照共享, KMS, 数据加密, 备份保护, 授权评估]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-19
 updated: 2026-11-19
 phase: 1

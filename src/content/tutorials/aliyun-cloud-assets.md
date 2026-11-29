@@ -4,7 +4,7 @@ toolId: 'aliyun-cloud-assets'
 category: 'security'
 description: '云安全系列第三篇：从一次漏掉闲置 EIP 的复盘讲起，用阿里云控制台与 aliyun CLI 拉出账号、ECS、RDS、OSS、SLB、EIP 的完整资产清单，从授权评估视角看外部可见的暴露面，按优先级收敛安全组与公网入口，并给出可勾选的验收清单'
 keywords: [阿里云资产清单, 公网暴露面, 安全组, EIP, SLB, OSS, 云资产治理, 标签, 授权评估]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-19
 updated: 2026-11-19
 phase: 1

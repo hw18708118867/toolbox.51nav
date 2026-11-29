@@ -4,7 +4,7 @@ toolId: seo-analysis
 category: network
 description: "深入理解 SEO 检测的各个维度：Meta 标签、Open Graph、结构化数据、页面性能，以及为什么 SEO 评分只是参考不是圣旨"
 keywords: [SEO, SEO分析, Meta标签, Open Graph, 结构化数据, 页面性能, SEO评分]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [dns-lookup, ip-lookup, http-headers, whois]

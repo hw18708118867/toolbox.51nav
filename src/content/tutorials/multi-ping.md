@@ -4,7 +4,7 @@ toolId: multi-ping
 category: network
 description: "深入理解 Ping 和 ICMP 协议、RTT 延迟的构成、为什么不同地区延迟差很大，以及 CDN 如何用多地视角来优化"
 keywords: [Ping, 多地Ping, ICMP, RTT, 网络延迟, CDN, 可达性, 网络测速]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [dns-lookup, ip-lookup, seo-analysis]

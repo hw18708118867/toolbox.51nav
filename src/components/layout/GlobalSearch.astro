@@ -146,7 +146,7 @@ const index = [
     if (!q.trim()) {
       if (countEl) countEl.textContent = '';
       resultsEl.innerHTML =
-        '<div class="gs-empty"><p>输入关键字，搜索全站 200+ 工具与教程</p></div>';
+        '<div class="gs-empty"><span class="gs-brand-loader"><svg viewBox="0 0 32 32" width="34" height="34" fill="none"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 10V8.2a1.6 1.6 0 0 1 1.6-1.6h3.8a1.6 1.6 0 0 1 1.6 1.6V10"/><rect x="7.5" y="10" width="17" height="13.5" rx="2.2"/><path d="M7.5 15.5h17"/><path d="M14.4 15.5v2.2h3.2v-2.2"/></g></svg></span><p>输入关键字，搜索全站 200+ 工具与教程</p></div>';
       return;
     }
     if (!currentResults.length) {
@@ -162,7 +162,7 @@ const index = [
       .map((item, i) => {
         const desc = item.desc ? `${item.subtitle} · ${item.desc}` : item.subtitle;
         return `
-        <a href="${item.href}" class="gs-item ${i === activeIndex ? 'is-active' : ''}" data-i="${i}">
+        <a href="${item.href}" class="gs-item ${i === activeIndex ? 'is-active' : ''}" data-i="${i}" style="--i:${Math.min(i, 11)}">
           <span class="gs-ico gs-ico-${item.type}">${iconSvg(item.type)}</span>
           <span class="gs-item-main">
             <span class="gs-item-title">${highlight(item.title, q)}</span>
@@ -362,8 +362,14 @@ const index = [
     border-radius: 10px;
     text-decoration: none;
     color: var(--color-text);
-    transition: background-color 0.12s ease;
+    transition: background-color 0.16s ease, transform 0.16s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.16s ease;
     cursor: pointer;
+    animation: gs-item-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 26ms);
+  }
+  @keyframes gs-item-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
   .gs-item + .gs-item {
     margin-top: 2px;
@@ -371,6 +377,12 @@ const index = [
   .gs-item.is-active {
     background: var(--glass-input-focus);
     box-shadow: inset 0 0 0 1px var(--glass-border);
+    transform: translateX(3px);
+  }
+  .gs-item:active { transform: scale(0.985); }
+  @media (prefers-reduced-motion: reduce) {
+    .gs-item { animation: none; }
+    .gs-item.is-active, .gs-item:active { transform: none; }
   }
 
   /* 图标磁贴 */
@@ -440,13 +452,26 @@ const index = [
 
   /* ---- 空态 ---- */
   .gs-empty {
-    padding: 36px 16px;
+    padding: 32px 16px;
     text-align: center;
     color: var(--color-text-muted);
   }
+  .gs-brand-loader {
+    display: inline-flex;
+    color: var(--color-primary);
+    opacity: .72;
+    animation: gs-breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes gs-breathe {
+    0%, 100% { opacity: .55; transform: translateY(0); }
+    50%      { opacity: .95; transform: translateY(-2px); }
+  }
   .gs-empty p {
-    margin: 0;
+    margin: 10px 0 0;
     font-size: 13.5px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gs-brand-loader { animation: none; }
   }
 
   /* ---- 底部快捷键栏 ---- */

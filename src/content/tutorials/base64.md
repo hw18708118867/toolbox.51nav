@@ -4,7 +4,7 @@ toolId: base64
 category: encoding
 description: "从零理解 Base64 编码的原理：为什么需要它、如何工作、URL-safe 变体是什么，以及在 JWT、Data URI 等场景的实际应用"
 keywords: [Base64, Base64编码原理, btoa, atob, URL-safe Base64, Data URI, JWT, 二进制编码]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [hex, url-encode, jwt-decode]

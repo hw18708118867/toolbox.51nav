@@ -4,7 +4,7 @@ toolId: fake-data
 category: generator
 description: "深入理解模拟数据生成的意义、本地化与格式约束、真实感与隐私的平衡，以及 mock 数据在开发流程中的角色"
 keywords: [模拟数据, 假数据, 测试数据, mock data, fake data, 本地化数据, 测试账号]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [uuid, random-string]

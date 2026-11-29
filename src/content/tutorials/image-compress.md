@@ -4,7 +4,7 @@ toolId: image-compress
 category: image
 description: "深入理解图片压缩的原理：有损 vs 无损、DCT 变换、色彩抽样，以及如何在体积和画质之间找到平衡"
 keywords: [图片压缩, 有损压缩, 无损压缩, JPEG, WebP, DCT, 色彩抽样, 图片优化]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 3
 relatedTools: [image-resize, image-convert]

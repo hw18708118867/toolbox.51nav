@@ -4,7 +4,7 @@ toolId: text-chinese
 category: text
 description: "深入理解简繁体中文转换的字对字 vs 词对字问题、拼音标注的声调规则，以及 Unicode 对中文的处理方式"
 keywords: [简繁转换, 繁体转简体, 简体转繁体, 拼音转换, 中文编码, Unicode中文]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [unicode, charset-convert]

@@ -4,7 +4,7 @@ toolId: 'aliyun-cloud-k8s'
 category: 'security'
 description: '云安全系列第八篇：从一个挂了宿主机根目录的 Pod 讲起，梳理 ACK 集群的镜像来源、RAM for ACK、RBAC、NetworkPolicy 与准入拦截，用授权评估视角找出特权工作负载，给出可复现的实验和验收清单'
 keywords: [阿里云ACK, Kubernetes安全, 特权Pod, hostPath, RBAC, NetworkPolicy, 镜像扫描, Gatekeeper, 授权评估]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-19
 updated: 2026-11-19
 phase: 1

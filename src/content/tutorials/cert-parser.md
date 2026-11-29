@@ -4,7 +4,7 @@ toolId: cert-parser
 category: security
 description: "深入理解 X.509 证书的结构、PEM/DER 编码、证书链与信任模型，以及如何看懂证书里的关键字段"
 keywords: [证书解析, X.509, SSL证书, PEM, DER, 证书链, SAN, CA, HTTPS]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [rsa, rsa-keygen]

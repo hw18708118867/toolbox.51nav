@@ -4,7 +4,7 @@ toolId: json-to-ts
 category: document
 description: "深入理解从 JSON 反推 TypeScript 接口定义的原理、类型推断的合并策略、联合类型与可选字段，以及它的局限"
 keywords: [JSON转TypeScript, JSON转TS, TypeScript接口, 类型推断, 类型生成, JSON Schema]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [json-format, json-to-go]

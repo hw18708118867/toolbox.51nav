@@ -4,7 +4,7 @@ toolId: password-strength
 category: security
 description: "深入理解密码强度检测的原理：熵估算、字典匹配、模式识别，以及为什么 zxcvbn 比简单规则更靠谱"
 keywords: [密码强度, 密码检测, 熵估算, zxcvbn, 字典攻击, 密码安全]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [password-gen, password-breach]

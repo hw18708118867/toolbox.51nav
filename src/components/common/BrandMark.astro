@@ -1,0 +1,34 @@
+---
+// 品牌符号：工具箱。与 public/favicon.svg 同一套图形，
+// 在 header、加载态等位置复用，形成记忆点。
+interface Props {
+  size?: number;
+  bare?: boolean; // true = 只画白色线条，背景由外部提供
+}
+const { size = 36, bare = false } = Astro.props;
+---
+
+<span class="brand-mark" style={`width:${size}px;height:${size}px;`} aria-hidden="true">
+  <svg viewBox="0 0 32 32" fill="none" width={size} height={size}>
+    {!bare && (
+      <defs>
+        <linearGradient id="brand-mark-bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="var(--color-primary)"/>
+          <stop offset="1" stop-color="var(--color-accent)"/>
+        </linearGradient>
+      </defs>
+    )}
+    {!bare && <rect width="32" height="32" rx="8" fill="url(#brand-mark-bg)"/>}
+    <g stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12.5 10V8.2a1.6 1.6 0 0 1 1.6-1.6h3.8a1.6 1.6 0 0 1 1.6 1.6V10"/>
+      <rect x="7.5" y="10" width="17" height="13.5" rx="2.2"/>
+      <path d="M7.5 15.5h17"/>
+      <path d="M14.4 15.5v2.2h3.2v-2.2"/>
+    </g>
+  </svg>
+</span>
+
+<style>
+  .brand-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .brand-mark svg { display: block; }
+</style>

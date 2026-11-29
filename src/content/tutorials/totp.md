@@ -4,7 +4,7 @@ toolId: totp
 category: security
 description: "深入理解 TOTP/HOTP 一次性密码的工作原理：为什么 30 秒一变、它和 HMAC 的关系、以及为什么离线验证器能算出和服务器一样的码"
 keywords: [TOTP, HOTP, 两步验证, 2FA, 一次性密码, OTP, Google Authenticator, HMAC]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [hmac, password-gen]

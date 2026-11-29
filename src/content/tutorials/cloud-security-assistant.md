@@ -4,7 +4,7 @@ toolId: 'cloud-security-assistant'
 category: 'security'
 description: '阿里云安全系列教程总览：从一台 ECS 半夜被植入挖矿程序讲起，讲清责任共担模型、云上最常见的事故路径、授权评估视角的发现思路与防守者的修复优先级，并给出十篇系列的学习路线与实验环境要求'
 keywords: [阿里云安全, 云安全入门, 责任共担, ECS, RAM, 云安全系列, 云上事故, 云安全学习路线, 授权评估]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-19
 updated: 2026-11-19
 phase: 1

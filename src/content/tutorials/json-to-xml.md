@@ -4,7 +4,7 @@ toolId: json-to-xml
 category: data-format
 description: "回顾 JSON 与 XML 的格式之争：两者如何在 Web 发展史中交替领跑、XML Schema 和命名空间的独特优势、以及金融和政府系统为何至今仍坚守 XML 阵地"
 keywords: [JSON转XML, XML, JSON, 数据格式, SOAP, XML Schema, 数据交换, RSS]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [xml-to-json, json-format, json-to-yaml]

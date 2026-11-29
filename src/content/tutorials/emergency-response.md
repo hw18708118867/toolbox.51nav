@@ -4,7 +4,7 @@ toolId: emergency-response
 category: security
 description: '用六个贴近现场的应急响应案例讲清处置流程：挖矿木马杀了又活、WebShell 清了又出现、勒索病毒差点被重启毁掉证据、夜间异常外连、Windows 域内横向移动、容器镜像里的矿机。每个案例从告警现象、判断依据、分阶段处置命令到复盘教训完整还原，附通用处置顺序与常见误区'
 keywords: [应急响应, 应急响应案例, 入侵排查, 挖矿木马, 勒索病毒, WebShell, 数据泄露, 横向移动, 容器安全, 应急处置流程, 安全事件复盘, Linux应急, Windows应急]
-author: 开发工具箱
+author: 工具集市
 date: 2026-09-21
 updated: 2026-11-05
 phase: 1

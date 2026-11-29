@@ -4,7 +4,7 @@ toolId: hex
 category: encoding
 description: "全面理解十六进制：从二进制与十六进制的完美映射、Hex 在哈希、调试和颜色中的无处不在、以及 hex dump 如何帮你读懂任何二进制文件"
 keywords: [十六进制, Hex, 0x, hex dump, 颜色代码, 二进制, 十六进制转换]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [base64, binary, unicode]

@@ -4,7 +4,7 @@ toolId: markdown-preview
 category: text
 description: "深入理解 Markdown 的设计哲学、常见方言差异、CommonMark 标准化，以及为什么不同平台渲染结果不一样"
 keywords: [Markdown, Markdown预览, MD渲染, CommonMark, GFM, Markdown方言]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [html-to-md, md-to-html]

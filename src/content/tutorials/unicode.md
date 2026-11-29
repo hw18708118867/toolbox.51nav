@@ -4,7 +4,7 @@ toolId: unicode
 category: encoding
 description: "从零理解 Unicode 字符编码体系：UTF-8 vs UTF-16 vs UTF-32 的区别、码点与字符的关系、以及你为什么会遇到乱码和如何彻底解决"
 keywords: [Unicode, UTF-8, UTF-16, 字符编码, 码点, 乱码, \u, emoji编码, Unicode转换]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [charset-convert, hex, base64]

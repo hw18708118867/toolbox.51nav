@@ -4,7 +4,7 @@ toolId: aes
 category: encryption
 description: "深入理解 AES 加密算法的工作原理、分组模式和填充方案，以及为什么它能成为全球加密标准，替代老旧的 DES"
 keywords: [AES加密, AES-256, AES-128, CBC模式, GCM模式, 对称加密原理, 分组密码, 密钥扩展]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 updated: 2026-08-29
 phase: 1

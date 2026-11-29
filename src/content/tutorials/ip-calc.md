@@ -4,7 +4,7 @@ toolId: ip-calc
 category: network
 description: "深入理解 IP 子网划分、CIDR 表示法、子网掩码、网络地址与广播地址的计算原理，搞懂 /24 /16 到底意味着什么"
 keywords: [子网计算, 子网掩码, CIDR, IP计算, 网络地址, 广播地址, 子网划分]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [ip-lookup, cidr-calc]

@@ -4,7 +4,7 @@ toolId: uuid
 category: generator
 description: "深入理解 UUID 各版本（v1/v3/v4/v5/v7）的生成原理、冲突概率、为何 v4 最常用，以及 v7 为何是新趋势"
 keywords: [UUID, UUID生成, GUID, UUID v4, UUID v7, 唯一标识, 分布式ID]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [ulid, nanoid]

@@ -4,7 +4,7 @@ toolId: html-format
 category: document
 description: '从一次"从网页复制下来的 HTML 缩进全乱"的崩溃讲起，彻底搞懂 HTML 美化（缩进、折叠空白、标签名小写）和压缩（去掉换行与多余空格、可选保留注释）到底在做什么，以及为什么前端上线前要把 HTML 压一遍'
 keywords: [HTML格式化, HTML美化, HTML压缩, HTML排版, HTML minify, 格式化HTML, 缩进HTML, 压缩HTML]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-28
 phase: 2
 relatedTools: [xml-format, json-format, html-to-md, css-format]

@@ -4,7 +4,7 @@ toolId: addr-validate
 category: web3
 description: '从一个把 ETH 地址里字母大小写改错、差点转丢资产的真实案例讲起，搞懂以太坊 EIP-55 校验和、比特币 Base58Check 双重 SHA256 校验、波场与 Solana 地址各自怎么验，以及为什么「格式合法」不等于「地址有人」'
 keywords: [地址校验, 区块链地址, EIP-55, Base58Check, 以太坊地址, 比特币地址, TRON地址, Solana地址, 地址验证, 校验和]
-author: 开发工具箱
+author: 工具集市
 date: 2026-07-09
 phase: 2
 relatedTools: [bip39, base58]

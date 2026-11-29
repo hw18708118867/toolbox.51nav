@@ -4,7 +4,7 @@ toolId: sha3
 category: hashing
 description: "探索 SHA-3（Keccak）的创新之处：海绵结构如何从根本上不同于 SHA-2、为什么 NIST 选择了它作为备用标准、以及 SHA-3 在抗量子攻击和长度扩展攻击方面的天然优势"
 keywords: [SHA-3, Keccak, 海绵结构, NIST哈希竞赛, 抗量子, 长度扩展攻击, 哈希算法]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [sha256, sha512, sm3]

@@ -4,7 +4,7 @@ toolId: url-parser
 category: network
 description: "深入理解 URL 的标准结构：协议、主机、端口、路径、查询参数、锚点，以及 WHATWG URL 标准如何处理边界情况"
 keywords: [URL解析, URL分析, URL结构, QueryString, URL参数, WHATWG, URI]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [url-encode, curl-generator]

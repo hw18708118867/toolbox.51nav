@@ -4,7 +4,7 @@ toolId: image-convert
 category: image
 description: "深入理解 PNG/JPG/WebP/GIF/BMP 各格式的特性、有损无损的转换限制，以及为什么有些转换是单向不可逆的"
 keywords: [图片转换, 格式转换, PNG转JPG, WebP转换, 图片格式, 有损无损, 位图格式]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 3
 relatedTools: [image-compress, image-base64]

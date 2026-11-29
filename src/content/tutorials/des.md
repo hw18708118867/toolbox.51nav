@@ -4,7 +4,7 @@ toolId: des
 category: encryption
 description: "回顾 DES 加密算法的兴衰历程：56 位密钥为何从国家机密变成 24 小时就能暴力破解、Feistel 网络结构的精妙设计、以及从 DES 到 3DES 再到 AES 的进化之路带给我们的工程启示"
 keywords: [DES加密, 3DES, Feistel网络, 对称加密历史, 暴力破解, EFF Deep Crack, 分组密码]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [aes, rsa, rsa-keygen]

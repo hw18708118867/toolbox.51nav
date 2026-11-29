@@ -4,7 +4,7 @@ toolId: date-diff
 category: datetime
 description: '从一次把项目周期算少一个月的汇报事故讲起，搞懂两个日期相差多少天/周/月/年、工作日怎么数、为什么"含结束当天"会多一天，以及日期加减小技巧'
 keywords: [日期差, 天数计算, 日期计算, 相差天数, 日期加减, 工作日计算, 倒计时, 账期]
-author: 开发工具箱
+author: 工具集市
 date: 2026-07-08
 phase: 2
 relatedTools: [timezone-convert, timestamp]

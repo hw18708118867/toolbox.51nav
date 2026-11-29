@@ -4,7 +4,7 @@ toolId: sm3
 category: hashing
 description: "了解中国国家密码标准 SM3 哈希算法：SM3 与 SHA-256 的设计差异、在金融和政务系统中的强制应用场景、以及《密码法》对国内密码技术选型的影响"
 keywords: [SM3, 国密算法, 密码法, 中国密码标准, GB/T 32905, 哈希算法, 国产密码]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [sha256, sha3, aes]

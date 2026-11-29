@@ -4,7 +4,7 @@ toolId: 'aliyun-cloud-lab'
 category: 'security'
 description: '云安全系列第二篇：从一次误把生产 RDS 开到公网的教训讲起，给出一套可复用的阿里云实验环境搭建流程——专用账号、预算告警、最小权限 RAM 用户、ActionTrail 送独立日志账号、aliyun CLI 与 ossutil 验证、资源组与标签规范、实验后清理清单'
 keywords: [阿里云实验环境, 云安全实验, RAM用户, ActionTrail, 预算告警, aliyun CLI, ossutil, 资源组, 标签, 云上红线]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-19
 updated: 2026-11-19
 phase: 1

@@ -4,7 +4,7 @@ toolId: 'windows-event-id'
 category: 'security'
 description: '讲清 Windows 事件日志的通道、事件 ID 与字段三件事：用一段真实的 4624 记录逐字段拆解，给出 Logon Type 对照、高频 ID 分组、审计策略前提与日志被清后的旁路取证，附 wevtutil 与 Get-WinEvent 命令，仅用于授权范围内的安全排查'
 keywords: [Windows事件ID, 事件ID速查, 安全日志, '4624', '4625', '4688', '7045', '1102', LogonType, wevtutil, Get-WinEvent, 应急响应, 日志分析, Sysmon]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-04
 updated: 2026-11-04
 phase: 1

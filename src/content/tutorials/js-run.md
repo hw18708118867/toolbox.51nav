@@ -4,7 +4,7 @@ toolId: js-run
 category: javascript
 description: "深入理解 JavaScript 的运行环境、REPL 执行模型、浏览器沙箱隔离，以及在线运行器背后的 console 重定向原理"
 keywords: [JS运行, 在线JS, JavaScript运行, JS沙箱, REPL, console重定向, 在线编辑器]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 3
 relatedTools: [js-format, typescript-play]

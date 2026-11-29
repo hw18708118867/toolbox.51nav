@@ -109,6 +109,7 @@ function setupFigure(fig: HTMLElement): void {
   const targets = Array.from(fig.querySelectorAll<SVGElement>('[data-step]'));
   const baseInterval = Number(fig.dataset.interval) || 1800;
   const svg = fig.querySelector('svg');
+  const compact = fig.hasAttribute('data-compact');
 
   let step = 0;
   let playing = false;
@@ -138,40 +139,61 @@ function setupFigure(fig: HTMLElement): void {
     speedSel.append(opt);
   });
   speedSel.value = '0.5';
-  player.append(prevBtn, playBtn, nextBtn, replayBtn, speedSel);
 
   const progress = h('div', 'dg-progress');
   const fill = h('span', 'dg-progress-fill');
   progress.append(fill);
 
-  // ---------- 左右分栏：步骤列表 | 步骤详情 ----------
-  const panel = h('div', 'dg-chain-panel');
-  const listCol = h('div', 'dg-step-list');
-  const detailCol = h('div', 'dg-detail');
+  // 紧凑模式只保留 播放/暂停 + 速度，供 Hero 内联
+  if (compact) {
+    player.append(playBtn, speedSel);
+  } else {
+    player.append(prevBtn, playBtn, nextBtn, replayBtn, speedSel);
+  }
 
-  const stepEls = steps.map((s, i) => {
-    const chip = h('button', 'dg-step-item');
-    chip.type = 'button';
-    chip.append(h('span', 'dg-step-num', String(i + 1)), h('span', 'dg-step-name', s.t));
-    listCol.append(chip);
-    return chip;
-  });
+  // ---------- 左右分栏：步骤列表 | 步骤详情（紧凑模式省略） ----------
+  let panel: HTMLElement | null = null;
+  let stepEls: HTMLButtonElement[] = [];
+  let detailTag: HTMLElement | null = null;
+  let detailTitle: HTMLElement | null = null;
+  let detailDesc: HTMLElement | null = null;
+  let detailPointsHead: HTMLElement | null = null;
+  let detailPoints: HTMLElement | null = null;
 
-  const detailTag = h('span', 'dg-detail-tag');
-  const detailTitle = h('span', 'dg-detail-title');
-  const detailHead = h('div', 'dg-detail-head');
-  detailHead.append(detailTag, detailTitle);
-  const detailDesc = h('p', 'dg-detail-desc');
-  const detailPointsHead = h('div', 'dg-points-head', '关键动作');
-  const detailPoints = h('ol', 'dg-points');
-  detailCol.append(detailHead, detailDesc, detailPointsHead, detailPoints);
+  if (!compact) {
+    panel = h('div', 'dg-chain-panel');
+    const listCol = h('div', 'dg-step-list');
+    const detailCol = h('div', 'dg-detail');
 
-  panel.append(listCol, detailCol);
+    stepEls = steps.map((s, i) => {
+      const chip = h('button', 'dg-step-item');
+      chip.type = 'button';
+      chip.append(h('span', 'dg-step-num', String(i + 1)), h('span', 'dg-step-name', s.t));
+      listCol.append(chip);
+      return chip;
+    });
+
+    detailTag = h('span', 'dg-detail-tag');
+    detailTitle = h('span', 'dg-detail-title');
+    const detailHead = h('div', 'dg-detail-head');
+    detailHead.append(detailTag, detailTitle);
+    detailDesc = h('p', 'dg-detail-desc');
+    detailPointsHead = h('div', 'dg-points-head', '关键动作');
+    detailPoints = h('ol', 'dg-points');
+    detailCol.append(detailHead, detailDesc, detailPointsHead, detailPoints);
+
+    panel.append(listCol, detailCol);
+  }
 
   const anchor = svg ? svg.nextSibling : fig.firstChild;
-  fig.insertBefore(panel, anchor);
-  fig.insertBefore(progress, anchor);
-  fig.insertBefore(player, anchor);
+  if (compact && svg) {
+    fig.insertBefore(player, svg);
+    fig.insertBefore(progress, svg);
+  } else {
+    if (panel) fig.insertBefore(panel, anchor);
+    fig.insertBefore(progress, anchor);
+    fig.insertBefore(player, anchor);
+  }
 
   function clearTimer(): void {
     if (timer !== undefined) {
@@ -222,14 +244,16 @@ function setupFigure(fig: HTMLElement): void {
     });
 
     const s = steps[step];
-    detailTag.textContent = `步骤 ${step + 1} / ${total}`;
-    detailTitle.textContent = s.t;
-    detailDesc.textContent = s.d;
-    detailPoints.replaceChildren();
-    detailPointsHead.hidden = !s.k?.length;
-    (s.k || []).forEach((point) => {
-      detailPoints.append(h('li', 'dg-point', point));
-    });
+    if (detailTag && detailTitle && detailDesc && detailPoints && detailPointsHead) {
+      detailTag.textContent = `步骤 ${step + 1} / ${total}`;
+      detailTitle.textContent = s.t;
+      detailDesc.textContent = s.d;
+      detailPoints.replaceChildren();
+      detailPointsHead.hidden = !s.k?.length;
+      (s.k || []).forEach((point) => {
+        detailPoints!.append(h('li', 'dg-point', point));
+      });
+    }
 
     playLabel.textContent = playing ? '暂停' : '播放';
     playIco.innerHTML = playing ? ICON.pause : ICON.play;
@@ -291,18 +315,20 @@ function setupFigure(fig: HTMLElement): void {
       goTo(i);
     });
   });
-  document.addEventListener('keydown', (e) => {
-    const tag = (e.target as HTMLElement)?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (e.key === 'ArrowRight') {
-      pause();
-      goTo(step + 1);
-    }
-    if (e.key === 'ArrowLeft') {
-      pause();
-      goTo(step - 1);
-    }
-  });
+  if (!compact) {
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight') {
+        pause();
+        goTo(step + 1);
+      }
+      if (e.key === 'ArrowLeft') {
+        pause();
+        goTo(step - 1);
+      }
+    });
+  }
 
   apply();
 

@@ -8,7 +8,7 @@ const tutorials = defineCollection({
     category: z.string(),
     description: z.string(),
     keywords: z.array(z.string()),
-    author: z.string().default('开发工具箱'),
+    author: z.string().default('工具集市'),
     date: z.date(),
     updated: z.date().optional(),
     phase: z.number().min(1).max(3).default(1),

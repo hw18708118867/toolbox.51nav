@@ -4,7 +4,7 @@ toolId: jwt
 category: security
 description: '从 JWS 紧凑序列化讲起，搞懂 JWT 的三段结构、Base64Url 编码、HS256 与 RS256 签名、JWK/JWK Set 如何用 JSON 表达密钥、jku/jwk/kid 如何定位验证密钥，以及算法混淆攻击与防御，并配可播放原理图'
 keywords: [JWT, JWS, JWK, JKU, KID, JWT签名, JWT验证, JSON Web Token, HS256, RS256, 算法混淆攻击, 公钥, JWK Set]
-author: 开发工具箱
+author: 工具集市
 date: 2026-07-09
 updated: 2026-09-10
 phase: 1

@@ -4,7 +4,7 @@ toolId: nmap
 category: security
 description: "从零理解 nmap 的核心扫描类型（SYN/全连接/UDP/主机发现）、服务版本与 OS 探测、NSE 脚本、端口范围与速率调优，并掌握组合出实战命令的方法"
 keywords: [Nmap, nmap命令, nmap参数, 端口扫描, SYN扫描, 主机发现, NSE脚本, 渗透测试, 网络安全]
-author: 开发工具箱
+author: 工具集市
 date: 2026-08-04
 phase: 3
 relatedTools: [msfvenom, reverse-shell, security-ports, linux-commands]

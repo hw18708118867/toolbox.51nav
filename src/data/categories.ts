@@ -3,6 +3,8 @@ export interface Category {
   name: string;
   description: string;
   icon: string;
+  color?: string;
+  colorEnd?: string;
   order: number;
 }
 
@@ -12,6 +14,8 @@ export const categories: Category[] = [
     name: '编码解码',
     description: 'Base64、URL、Hex、Unicode 等常见编码格式转换',
     icon: 'binary',
+    color: '#3b82f6',
+    colorEnd: '#1d4ed8',
     order: 1,
   },
   {
@@ -19,6 +23,8 @@ export const categories: Category[] = [
     name: '加密解密',
     description: 'AES、DES、RSA、SM4 等对称与非对称加密',
     icon: 'lock',
+    color: '#6366f1',
+    colorEnd: '#3730a3',
     order: 2,
   },
   {
@@ -26,6 +32,8 @@ export const categories: Category[] = [
     name: '哈希散列',
     description: 'MD5、SHA、SM3、HMAC 等哈希算法计算',
     icon: 'hash',
+    color: '#8b5cf6',
+    colorEnd: '#6d28d9',
     order: 3,
   },
   {
@@ -33,6 +41,8 @@ export const categories: Category[] = [
     name: '文本处理',
     description: '大小写转换、字数统计、文本对比、去重等',
     icon: 'type',
+    color: '#14b8a6',
+    colorEnd: '#0f766e',
     order: 4,
   },
   {
@@ -40,6 +50,8 @@ export const categories: Category[] = [
     name: '正则表达式',
     description: '正则测试、速查表、正则生成',
     icon: 'regex',
+    color: '#ec4899',
+    colorEnd: '#be185d',
     order: 5,
   },
   {
@@ -47,6 +59,8 @@ export const categories: Category[] = [
     name: '数据格式',
     description: 'JSON、XML、YAML、CSV、TOML 格式转换',
     icon: 'braces',
+    color: '#f59e0b',
+    colorEnd: '#b45309',
     order: 6,
   },
   {
@@ -54,6 +68,8 @@ export const categories: Category[] = [
     name: '网络工具',
     description: 'IP 查询、URL 解析、DNS 查询、多地Ping、SEO分析、子网计算',
     icon: 'globe',
+    color: '#0ea5e9',
+    colorEnd: '#0369a1',
     order: 7,
   },
   {
@@ -61,6 +77,8 @@ export const categories: Category[] = [
     name: '安全工具',
     description: '密码生成、泄露检测、证书解析、TOTP、反弹Shell、LFI、提权、渗透测试',
     icon: 'shield',
+    color: '#ef4444',
+    colorEnd: '#b91c1c',
     order: 8,
   },
   {
@@ -68,6 +86,8 @@ export const categories: Category[] = [
     name: '编程转换',
     description: '时间戳、进制、颜色、单位转换',
     icon: 'repeat',
+    color: '#10b981',
+    colorEnd: '#047857',
     order: 9,
   },
   {
@@ -75,6 +95,8 @@ export const categories: Category[] = [
     name: '图片工具',
     description: '图片压缩、格式转换、水印、EXIF 查看',
     icon: 'image',
+    color: '#f97316',
+    colorEnd: '#c2410c',
     order: 10,
   },
   {
@@ -82,6 +104,8 @@ export const categories: Category[] = [
     name: 'CSS 工具',
     description: '渐变生成、阴影编辑、Flexbox/Grid 演练',
     icon: 'palette',
+    color: '#a855f7',
+    colorEnd: '#7e22ce',
     order: 11,
   },
   {
@@ -89,6 +113,8 @@ export const categories: Category[] = [
     name: 'JS 工具',
     description: 'JS 压缩、格式化、混淆、在线运行',
     icon: 'file-code',
+    color: '#eab308',
+    colorEnd: '#a16207',
     order: 12,
   },
   {
@@ -96,6 +122,8 @@ export const categories: Category[] = [
     name: '生成工具',
     description: 'UUID、NanoID、随机字符串、模拟数据',
     icon: 'sparkles',
+    color: '#84cc16',
+    colorEnd: '#4d7c0f',
     order: 13,
   },
   {
@@ -103,6 +131,8 @@ export const categories: Category[] = [
     name: '数学计算',
     description: '进制计算、位运算、表达式求值',
     icon: 'calculator',
+    color: '#06b6d4',
+    colorEnd: '#0e7490',
     order: 14,
   },
   {
@@ -110,6 +140,8 @@ export const categories: Category[] = [
     name: '文档转换',
     description: 'HTML/Markdown 互转、JSON 转代码类型',
     icon: 'file-text',
+    color: '#f43f5e',
+    colorEnd: '#be123c',
     order: 15,
   },
   {
@@ -117,6 +149,8 @@ export const categories: Category[] = [
     name: '数据分析',
     description: '频率分析、信息熵、编码检测',
     icon: 'bar-chart',
+    color: '#22c55e',
+    colorEnd: '#15803d',
     order: 16,
   },
   {
@@ -124,6 +158,8 @@ export const categories: Category[] = [
     name: '时间日期',
     description: '时区转换、日期差计算、日期加减运算',
     icon: 'clock',
+    color: '#c026d3',
+    colorEnd: '#86198f',
     order: 17,
   },
   {
@@ -131,6 +167,8 @@ export const categories: Category[] = [
     name: 'Web3 / 区块链',
     description: 'BIP39 助记词、地址校验、密钥派生等区块链工具',
     icon: 'web3',
+    color: '#7c3aed',
+    colorEnd: '#4c1d95',
     order: 18,
   },
 ];

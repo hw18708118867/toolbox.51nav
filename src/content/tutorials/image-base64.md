@@ -4,7 +4,7 @@ toolId: image-base64
 category: image
 description: "深入理解图片与 Base64 Data URI 的转换原理、体积膨胀代价，以及什么时候该内嵌、什么时候反而更慢"
 keywords: [图片Base64, Base64图片, Data URI, 图片转Base64, 内嵌图片, Base64编码]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-17
 phase: 2
 relatedTools: [base64, image-convert]

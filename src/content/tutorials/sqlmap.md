@@ -4,7 +4,7 @@ toolId: sqlmap
 category: security
 description: "从零理解 sqlmap 的工作流程，掌握目标指定、注入技术、检测等级与风险、绕过 WAF、数据库枚举与拖库、OS 命令执行等核心参数，并能组合出实战命令"
 keywords: [sqlmap, sqlmap命令, sqlmap参数, SQL注入, 脱库, 数据库枚举, 渗透测试, WAF绕过, 注入工具]
-author: 开发工具箱
+author: 工具集市
 date: 2026-08-13
 phase: 3
 relatedTools: [sql-inject, nmap, msfvenom, reverse-shell, csp-generator]

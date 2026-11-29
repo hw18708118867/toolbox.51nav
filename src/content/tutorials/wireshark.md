@@ -4,7 +4,7 @@ toolId: wireshark
 category: security
 description: '从一次接口偶发 504 的排查讲起，搞懂 Wireshark 的三窗格界面、捕获过滤器与显示过滤器的区别，手把手演示拿到一个原始数据包怎么逐层分析、怎么用 Follow Stream 追踪完整数据流，以及企业里它到底用在哪些场景'
 keywords: [Wireshark, 抓包, 网络分析, 数据包分析, 显示过滤器, 捕获过滤器, Follow Stream, TCP流, 流量排查, 协议分析]
-author: 开发工具箱
+author: 工具集市
 date: 2026-09-16
 updated: 2026-09-16
 phase: 1

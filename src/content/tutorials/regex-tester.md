@@ -4,7 +4,7 @@ toolId: regex-tester
 category: regex
 description: "攻克正则表达式的心魔：从元字符到捕获组的系统化学习路径、三次回溯灾难的真实案例、以及那些写出来自己都看不懂的正则到底该怎么维护"
 keywords: [正则表达式, regex, 元字符, 捕获组, 回溯, ReDoS, lookahead, 正则调试]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [text-diff, text-case, json-format]

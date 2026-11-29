@@ -4,7 +4,7 @@ toolId: 'aliyun-cloud-network'
 category: 'security'
 description: '云安全系列第五篇：从一条把内网段写成 0.0.0.0/0 的安全组规则讲起，梳理 VPC、路由、安全组、SLB、EIP、云防火墙与 WAF 各管哪一层，用授权评估视角找出全开放规则与公网入口，给出收敛步骤和动手实验'
 keywords: [阿里云安全组, VPC, 云防火墙, WAF, 网络边界, EIP, SLB, 网络ACL, 授权评估]
-author: 开发工具箱
+author: 工具集市
 date: 2026-11-19
 updated: 2026-11-19
 phase: 1

@@ -4,7 +4,7 @@ toolId: rsa-keygen
 category: encryption
 description: "掌握 RSA 密钥对生成的完整流程：如何选择模长、生成大素数、推导公钥指数 e 和私钥 d、以及 PEM/DER 格式的区别和 openssl 命令行实战操作"
 keywords: [RSA密钥生成, openssl, 密钥对, PEM, DER, 公钥, 私钥, 密钥格式]
-author: 开发工具箱
+author: 工具集市
 date: 2026-06-15
 phase: 1
 relatedTools: [rsa, aes, des]
